@@ -1039,5 +1039,153 @@ window.THIRD_ANGEL_RELATIONS=[
         "type": "conflict"
       }
     ]
+  },
+  {
+    "chapter": 12,
+    "summary": "中央アジアの銃撃と救済をめぐり、市民の協力と政権・自治側の交渉が交錯する。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "v",
+        "label": "ヴェーラ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "se",
+        "label": "セミョーン・|カリーニン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "bo",
+        "label": "ニコライ・|ボロディン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "nu",
+        "label": "ヌルラン",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "ag",
+        "label": "パーヴェル・|アゲーエフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "d",
+        "label": "ディクゴフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "ye",
+        "label": "アリムハン・|イェルメコフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "ta",
+        "label": "ヴァリドハン・|タナチェフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "sa",
+        "label": "サドィク・|アマンジョロフ",
+        "side": "right",
+        "kind": "mil"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "店主・救済調査の承認",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "v",
+        "label": "救済調査で協力",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "se",
+        "label": "手紙と支援を相談",
+        "type": "support"
+      },
+      {
+        "a": "se",
+        "b": "bo",
+        "label": "故郷の縁・手紙",
+        "type": "support"
+      },
+      {
+        "a": "bo",
+        "b": "nu",
+        "label": "通訳・知人／死別",
+        "type": "support"
+      },
+      {
+        "a": "s",
+        "b": "ag",
+        "label": "救済計画を承認",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "d",
+        "label": "治安維持を指示",
+        "type": "work"
+      },
+      {
+        "a": "ye",
+        "b": "ta",
+        "label": "自治と交渉で協力",
+        "type": "support"
+      },
+      {
+        "a": "ta",
+        "b": "sa",
+        "label": "対話の打診",
+        "type": "indirect"
+      },
+      {
+        "a": "s",
+        "b": "sa",
+        "label": "武装をめぐる対立",
+        "type": "conflict"
+      },
+      {
+        "a": "s",
+        "b": "ye",
+        "label": "中央と自治の緊張",
+        "type": "conflict"
+      }
+    ]
   }
 ];
