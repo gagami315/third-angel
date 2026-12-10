@@ -85,6 +85,12 @@ html{touch-action:manipulation}
 .cast-photo-individual{background-size:cover!important;background-position:center!important}
 
 /* All chapter relationship maps use one fixed visual template. */
+/* Highlight the two fixed anchors without altering their identity colors. */
+.rel-node.focus rect{stroke:#f7d79b;stroke-width:4;filter:drop-shadow(0 0 8px #e4b87070)}
+.rel-node.focus.civil rect{fill:#574b35}
+.rel-node.focus.gov rect{fill:#3b5872}
+.rel-node.focus text{font-weight:700}
+
 .relationships-page{max-width:1160px;margin:auto;padding:42px 22px 95px}
 .rel-header{text-align:center;margin:35px auto 28px}
 .rel-header h1{font:500 clamp(28px,5vw,42px)/1.5 "Yu Mincho",serif;letter-spacing:.1em;margin:10px}
@@ -110,14 +116,14 @@ html{touch-action:manipulation}
 .rel-edge{fill:none;stroke-width:3;stroke-linecap:round;opacity:.92}
 .rel-edge.support{stroke:#e0c18b}
 .rel-edge.work{stroke:#a2caba}
-.rel-edge.family{stroke:#e2afc4}
+.rel-edge.family{stroke:#d97aa8;stroke-width:4}
 .rel-edge.conflict{stroke:#e39996;stroke-dasharray:10 7}
 .rel-edge.indirect{stroke:#bac0c9;stroke-dasharray:3 8}
 .rel-edge-label{fill:#eee6d8;stroke:#1b1d22;stroke-width:6;stroke-linejoin:round;paint-order:stroke;font:500 14px "Yu Gothic",sans-serif}
 .rel-legend{display:flex;justify-content:center;gap:9px 20px;flex-wrap:wrap;padding:8px 10px 16px}
 .rel-legend span{color:#ddd3c5;font-size:11px}
 .rel-legend i{display:inline-block;width:24px;border-top:3px solid;vertical-align:middle;margin-right:5px}
-.rel-legend .support{border-color:#e0c18b}.rel-legend .work{border-color:#a2caba}.rel-legend .family{border-color:#e2afc4}.rel-legend .conflict{border-color:#e39996;border-top-style:dashed}.rel-legend .indirect{border-color:#bac0c9;border-top-style:dotted}
+.rel-legend .support{border-color:#e0c18b}.rel-legend .work{border-color:#a2caba}.rel-legend .family{border-color:#d97aa8;border-top-width:4px}.rel-legend .conflict{border-color:#e39996;border-top-style:dashed}.rel-legend .indirect{border-color:#bac0c9;border-top-style:dotted}
 .rel-links{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .rel-links li{border:1px solid var(--border);border-radius:9px;background:var(--panel);padding:12px 15px;font-size:12px;line-height:1.8}
 .rel-links strong{display:block;font-size:13px;font-weight:650}
@@ -636,10 +642,28 @@ window.STORY = {
     }
     const nodes=data.left.concat(data.right);
     const P={};
-    function place(items,x,side){
-      items.forEach((n,i)=>{P[n.id]={x:x,y:items.length>5?140+i*100:152+i*116,side:side,label:n.label,kind:n.kind}});
+    function placeWithAnchor(items,x,side,anchorId){
+      const centerY=403;
+      const anchor=items.find(n=>n.id===anchorId);
+      if(!anchor){
+        items.forEach((n,i)=>{P[n.id]={x:x,y:items.length>5?147+i*88:172+i*100,side:side,label:n.label,kind:n.kind,focus:false}});
+        return;
+      }
+      // The central figure stays at the same location in every chapter.
+      P[anchor.id]={x:x,y:centerY,side:side,label:anchor.label,kind:anchor.kind,focus:true};
+      const rest=items.filter(n=>n.id!==anchorId);
+      const slots={
+        1:[-116],
+        2:[-124,124],
+        3:[-168,-84,84],
+        4:[-168,-84,84,168],
+        5:[-252,-168,-84,84,168]
+      };
+      const offsets=slots[rest.length]||rest.map((_,i)=>-252+i*84);
+      rest.forEach((n,i)=>{P[n.id]={x:x,y:centerY+offsets[i],side:side,label:n.label,kind:n.kind,focus:false}});
     }
-    place(data.left,250,'left');place(data.right,870,'right');
+    placeWithAnchor(data.left,250,'left','a');
+    placeWithAnchor(data.right,870,'right','s');
     const paths=[],descs=[],labels={support:'親交・協力',work:'仕事・制度',family:'家族・親密',conflict:'対立・緊張',indirect:'間接的影響'};
     for(const e of data.edges){
       const a=P[e.a],b=P[e.b];if(!a||!b)continue;
@@ -659,7 +683,7 @@ window.STORY = {
     const boxes=nodes.map(n=>{
       const p=P[n.id],parts=n.label.split('|');
       const text=parts.map((t,i)=>'<tspan x="'+p.x+'" dy="'+(i?25:0)+'">'+clean(t)+'</tspan>').join('');
-      return '<g class="rel-node '+clean(n.kind)+'"><rect x="'+(p.x-138)+'" y="'+(p.y-38)+'" width="276" height="76" rx="13"></rect><text text-anchor="middle" x="'+p.x+'" y="'+(p.y-(parts.length-1)*12+7)+'">'+text+'</text></g>';
+      return '<g class="rel-node '+clean(n.kind)+(p.focus?' focus':'')+'"><rect x="'+(p.x-138)+'" y="'+(p.y-38)+'" width="276" height="76" rx="13"></rect><text text-anchor="middle" x="'+p.x+'" y="'+(p.y-(parts.length-1)*12+7)+'">'+text+'</text></g>';
     }).join('');
     const svg='<svg class="rel-graph" viewBox="0 0 1120 700" role="img" aria-label="第'+id+'章の人物相関図">'
       +'<rect class="rel-zone left" x="32" y="57" width="440" height="622" rx="16"></rect><rect class="rel-zone right" x="648" y="57" width="440" height="622" rx="16"></rect>'
