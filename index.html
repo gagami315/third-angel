@@ -151,11 +151,23 @@ html{touch-action:manipulation}
 
 /* 各章の冒頭に置く1930年代の記録写真風創作挿絵 */
 .chapter-illustration{max-width:720px;margin:-10px auto 48px}
-.chapter-illustration>a{display:block;overflow:hidden;border:1px solid var(--border);border-radius:9px;background:var(--soft)}
+.chapter-illustration>button{display:block;width:100%;padding:0;overflow:hidden;border:1px solid var(--border);border-radius:9px;background:var(--soft);cursor:zoom-in;text-align:left}
 .chapter-illustration img{display:block;width:100%;height:auto;aspect-ratio:720/430;object-fit:cover;filter:grayscale(1) contrast(1.03)}
-.chapter-illustration a:hover img{filter:grayscale(1) contrast(1.07)}
+.chapter-illustration button:hover img{filter:grayscale(1) contrast(1.07)}
 .chapter-illustration figcaption{margin:9px 2px 0;color:var(--muted);font-size:11px;line-height:1.6;text-align:center}
 @media(max-width:600px){.chapter-illustration{margin:-16px auto 34px}.chapter-illustration figcaption{font-size:10px}}
+
+/* 画像拡大は同じページで開く */
+.illustration-lightbox{position:fixed;inset:0;max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;padding:24px 16px;border:0;background:rgba(9,9,10,.96);color:#f7f6f2;box-sizing:border-box;overflow:auto;overscroll-behavior:contain}
+.illustration-lightbox:not([open]){display:none}
+.illustration-lightbox::backdrop{background:rgba(9,9,10,.92)}
+.illustration-lightbox-inner{min-height:calc(100dvh - 48px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.illustration-lightbox img{display:block;max-width:min(96vw,1250px);max-height:calc(100dvh - 146px);width:auto;height:auto;object-fit:contain;filter:grayscale(1)}
+.illustration-lightbox-caption{font-size:12px;line-height:1.7;text-align:center;color:#e5e1d9}
+.illustration-lightbox-close{position:fixed;z-index:2;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));min-height:42px;min-width:42px;border:1px solid #aaa8;border-radius:50%;background:#202020;color:#fff;font-size:26px;cursor:pointer}
+.illustration-lightbox-close:focus-visible{outline:2px solid #fff;outline-offset:3px}
+body.illustration-lightbox-open{overflow:hidden}
+@media(max-width:600px){.illustration-lightbox{padding:54px 8px 20px}.illustration-lightbox-inner{min-height:calc(100dvh - 74px)}.illustration-lightbox img{max-width:100%;max-height:calc(100dvh - 150px)}}
 </style>
 
 </head>
@@ -184,6 +196,13 @@ html{touch-action:manipulation}
     <div class="setting-group"><p>背景色</p><div class="theme-row"><button class="theme-pick" data-settheme="light"><span class="theme-dot t-light"></span>白</button><button class="theme-pick" data-settheme="sepia"><span class="theme-dot t-sepia"></span>生成り</button><button class="theme-pick" data-settheme="dark"><span class="theme-dot t-dark"></span>夜間</button></div></div>
     <div class="setting-group"><p>読書データの引き継ぎ</p><div class="seg-row" style="flex-wrap:wrap;gap:8px"><button id="export-reading" type="button" class="setting-btn">バックアップをコピー</button><button id="import-reading" type="button" class="setting-btn">バックアップを復元</button></div><p class="panel-note" id="transfer-status" role="status" aria-live="polite">サイトURLを変更する前にコピーし、変更後に復元してください。栞・読了章・前回の読書位置を引き継げます。</p></div><p class="panel-note">設定と読書位置は、このブラウザ内に保存されます。</p>
   </aside>
+  <dialog id="illustration-lightbox" class="illustration-lightbox" aria-label="挿絵の拡大表示">
+    <button class="illustration-lightbox-close" type="button" aria-label="拡大画像を閉じる">×</button>
+    <div class="illustration-lightbox-inner">
+      <img id="illustration-lightbox-img" alt="">
+      <p id="illustration-lightbox-caption" class="illustration-lightbox-caption"></p>
+    </div>
+  </dialog>
   <main id="app" tabindex="-1"></main>
   <footer class="footer"><p>『第三の天使』　Kaiserreichの世界観を題材とした非公式ファンフィクション</p><p>原作ゲーム・制作チームとは無関係の創作作品です。</p></footer>
 <script>
@@ -806,10 +825,32 @@ window.STORY = {
     const caption=ILLUSTRATION_CAPTIONS[c.id];
     if(!caption)return '';
     const src='./assets/illustrations/chapter_'+String(c.id).padStart(2,'0')+'.webp';
-    return '<figure class="chapter-illustration"><a href="'+src+'" target="_blank" rel="noopener" aria-label="第'+c.id+'章の挿絵を拡大"><img src="'+src+'" width="720" height="430" loading="lazy" decoding="async" alt="'+clean(caption)+'"></a><figcaption>'+clean(caption)+' · AI制作の記録写真風創作挿絵</figcaption></figure>';
+    return '<figure class="chapter-illustration"><button type="button" class="chapter-illustration-open" data-illustration-src="'+src+'" data-illustration-caption="'+clean(caption)+'" aria-label="第'+c.id+'章の挿絵をページ内で拡大"><img src="'+src+'" width="720" height="430" loading="lazy" decoding="async" alt="'+clean(caption)+'"></button><figcaption>'+clean(caption)+' · AI制作の記録写真風創作挿絵</figcaption></figure>';
   }
+  const illustrationDialog=$('#illustration-lightbox');
+  let illustrationTrigger=null;
+  function closeIllustration(){if(illustrationDialog.open)illustrationDialog.close()}
+  illustrationDialog.querySelector('.illustration-lightbox-close').onclick=closeIllustration;
+  illustrationDialog.addEventListener('click',e=>{if(e.target===illustrationDialog)closeIllustration()});
+  illustrationDialog.addEventListener('close',()=>{
+    document.body.classList.remove('illustration-lightbox-open');
+    $('#illustration-lightbox-img').removeAttribute('src');
+    if(illustrationTrigger&&illustrationTrigger.isConnected)illustrationTrigger.focus({preventScroll:true});
+    illustrationTrigger=null;
+  });
+  app.addEventListener('click',e=>{
+    const button=e.target.closest('.chapter-illustration-open');
+    if(!button)return;
+    illustrationTrigger=button;
+    const img=$('#illustration-lightbox-img');
+    img.src=button.dataset.illustrationSrc;
+    img.alt=button.dataset.illustrationCaption;
+    $('#illustration-lightbox-caption').textContent=button.dataset.illustrationCaption+' · AI制作の創作挿絵';
+    illustrationDialog.showModal();
+    document.body.classList.add('illustration-lightbox-open');
+  });
   function view(id){const c=S.chapters.find(x=>x.id===id);if(!c||c.status==='planned'){location.hash='#/';return}const p=S.parts[c.part];let previous=readable.filter(x=>x.id<id).at(-1),next=readable.find(x=>x.id>id);app.innerHTML=`<article class="reader"><button class="reader-bookmark-fab" id="bookmark-float" type="button" aria-label="現在の読書位置に栞を挟む">🔖 栞を挟む</button><div class="breadcrumb"><a href="#/">目次</a><span>›</span><span>${clean(p.name)}　${clean(p.title)}</span></div><header class="reader-head"><div class="reader-part">${clean(p.name)}　${clean(p.title)}</div><h1 class="reader-title">${clean(chapterLabel(c))}</h1><div class="reader-date">${clean(c.date)}</div><div class="rule"></div></header>${chapterIllustration(c)}${c.status==='excerpt'?'<div class="excerpt-alert">試読版：この章は既存原稿の冒頭のみを掲載しています。</div>':''}<div class="prose" id="prose">${paragraphs(c.body)}<p class="ending">―― ${clean(chapterLabel(c))}　${c.status==='excerpt'?'抜粋ここまで':'了'} ――</p></div><div class="complete-chapter"><strong>この章を読み終えましたか？</strong><p>読了すると登場人物紹介が更新され、この章までの出来事が反映されます。</p><button class="secondary read-done" id="mark-read" type="button" ${id<=readThrough?'disabled':''}>${id<=readThrough?'✓ 読了済み':'✓ 第'+id+'章を読了にする'}</button><div><a href="#/characters">登場人物紹介を確認する →</a><div><a href="#/relationships/${id}">第${id}章の相関図を見る →</a></div></div></div><nav class="reader-actions" aria-label="章を移動"><${previous?'a':'button disabled'} class="nav-btn" ${previous?`href="#/chapter/${previous.id}"`:''}><span class="mini-label">← 前の章</span>${previous?clean(previous.title):'最初の章'}</${previous?'a':'button'}><${next?'a':'button disabled'} class="nav-btn" ${next?`href="#/chapter/${next.id}"`:''}><span class="mini-label">次の章 →</span>${next?clean(next.title):'続きは執筆予定'}</${next?'a':'button'}></nav><div class="tools-row"><button class="text-btn" id="bookmark">🔖 ここをしおりに保存</button><a class="text-btn" href="#/">目次に戻る</a></div><div class="back-top"><button class="text-btn" id="top">ページ先頭へ ↑</button></div></article>`;document.title=chapterLabel(c)+'｜第三の天使';const saveBookmark=()=>{store('bookmark',currentReaderBookmark(c.id));for(const [selector,label] of [['#bookmark','🔖 ここをしおりに保存'],['#bookmark-float','🔖 栞を挟む']]){const button=$(selector);if(!button)continue;button.textContent='✓ この位置を保存しました';setTimeout(()=>{if(button.isConnected)button.textContent=label},1600)}};$('#bookmark').onclick=saveBookmark;$('#bookmark-float').onclick=saveBookmark;$('#top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('#mark-read').onclick=()=>{setReadThrough(id);const b=$('#mark-read');b.textContent='✓ 読了済み';b.disabled=true};if(next){const nxt=document.querySelector(`.reader-actions a[href="#/chapter/${next.id}"]`);if(nxt)nxt.addEventListener('click',()=>setReadThrough(id))}window.scrollTo(0,0);store('last',{chapter:c.id,y:0});if(pendingBookmarkRestore&&pendingBookmarkRestore.chapter===c.id){const saved=pendingBookmarkRestore;pendingBookmarkRestore=null;requestAnimationFrame(()=>restoreBookmark(saved))}}
-  function route(){closePanel();const m=location.hash.match(/^#\/chapter\/(\d+)$/),rel=location.hash.match(/^#\/relationships(?:\/(\d+))?$/);if(m)view(Number(m[1]));else if(rel)relationshipsPage(rel[1]?Number(rel[1]):null);else if(location.hash==='#/characters')characters();else home();updateProgress()}
+  function route(){closeIllustration();closePanel();const m=location.hash.match(/^#\/chapter\/(\d+)$/),rel=location.hash.match(/^#\/relationships(?:\/(\d+))?$/);if(m)view(Number(m[1]));else if(rel)relationshipsPage(rel[1]?Number(rel[1]):null);else if(location.hash==='#/characters')characters();else home();updateProgress()}
   window.addEventListener('hashchange',route);
   let scheduled=false;window.addEventListener('scroll',()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;updateProgress();const m=location.hash.match(/^#\/chapter\/(\d+)$/);if(m)store('last',{chapter:Number(m[1]),y:window.scrollY})})},{passive:true});
   function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;const pct=max>0?window.scrollY/max*100:0;$('#reading-progress').style.width=(location.hash.startsWith('#/chapter/')?pct:0)+'%'}
