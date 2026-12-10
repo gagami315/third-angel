@@ -38,3 +38,8 @@
 - 章別相関図は assets/relationship-data.js。既存の円形レイアウト、アレクセイ・サヴィンコフそれぞれ中心の構成を維持。
 - 続きの執筆時、原則として本文をチャットに貼らず GitHub に直接実装。返信は章題・期間・重要な進展・サイトリンクのみ。本文に基づく短い感想は可。
 - 新しい章を書く前にこのファイル、story/CONTINUITY.md、story/FORESHADOWING.md、story/WORLD_EVENTS.md と直近の章本文を確認。
+
+## 章冒頭の写真風挿絵
+- 公開済み第1〜12章に1章1枚の白黒記録写真風の創作挿絵を掲載。実在の歴史資料ではなくAI制作とキャプションに明記する。
+- 画像の保管先：`assets/illustrations/chapter_01.webp` 〜 `chapter_12.webp`。本文は `index.html` の `chapterIllustration` により章タイトルの下に表示。
+- 新章を公開する際は内容に合う画像を一枚制作し、`ILLUSTRATION_CAPTIONS` に登録する。肖像の人物の見た目は既存人物紹介と一致するよう配慮する。
