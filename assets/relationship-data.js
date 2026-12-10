@@ -1,0 +1,1043 @@
+/* 第三の天使 / 章別人物相関図：物語の読了章に応じて表示。今後の章も同じテンプレートを使用する。 */
+window.THIRD_ANGEL_RELATIONS=[
+  {
+    "chapter": 1,
+    "summary": "パン屋の暮らしと政権中枢が並行して動き始める。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "i",
+        "label": "イワン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "v",
+        "label": "ヴェーラ",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "d",
+        "label": "アレクサンドル・|ディクゴフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "c",
+        "label": "ヴィクトル・|チェルノフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "l",
+        "label": "リュドミラ",
+        "side": "right",
+        "kind": "civil"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "雇用・師弟",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "i",
+        "label": "常連客・交流",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "v",
+        "label": "出会い",
+        "type": "support"
+      },
+      {
+        "a": "s",
+        "b": "d",
+        "label": "政権運営",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "c",
+        "label": "国家保護法で対立",
+        "type": "conflict"
+      },
+      {
+        "a": "s",
+        "b": "l",
+        "label": "親密な間柄",
+        "type": "family"
+      }
+    ]
+  },
+  {
+    "chapter": 2,
+    "summary": "帳簿を通じた交流が深まる一方、政権と野党の緊張は頂点に達する。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "v",
+        "label": "ヴェーラ",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "d",
+        "label": "ディクゴフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "c",
+        "label": "ヴィクトル・|チェルノフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "r",
+        "label": "ウラジーミル・|リヒテル",
+        "side": "right",
+        "kind": "opp"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "店主と従業員",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "v",
+        "label": "帳簿修繕と親交",
+        "type": "support"
+      },
+      {
+        "a": "s",
+        "b": "d",
+        "label": "首相として協力",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "c",
+        "label": "政治的対立",
+        "type": "conflict"
+      },
+      {
+        "a": "c",
+        "b": "r",
+        "label": "同じ党の同志",
+        "type": "support"
+      }
+    ]
+  },
+  {
+    "chapter": 3,
+    "summary": "ブラックマンデーで市井の生活とロシアの政治・金融が同時に揺らぐ。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "i",
+        "label": "イワン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "v",
+        "label": "ヴェーラ",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "d",
+        "label": "ディクゴフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "b",
+        "label": "銀行・金融機関",
+        "side": "right",
+        "kind": "org"
+      },
+      {
+        "id": "germany",
+        "label": "ドイツの|金融危機",
+        "side": "right",
+        "kind": "org"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "パン屋を守る",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "i",
+        "label": "失業を気遣う",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "v",
+        "label": "対話・親交",
+        "type": "support"
+      },
+      {
+        "a": "s",
+        "b": "d",
+        "label": "経済対応を協議",
+        "type": "work"
+      },
+      {
+        "a": "germany",
+        "b": "b",
+        "label": "金融不安の波及",
+        "type": "indirect"
+      },
+      {
+        "a": "b",
+        "b": "g",
+        "label": "仕入れ条件への影響",
+        "type": "indirect"
+      }
+    ]
+  },
+  {
+    "chapter": 4,
+    "summary": "コルニーロフの軍事的挑戦により、政権の対立が市民生活へ直接及ぶ。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "w",
+        "label": "負傷した兵士",
+        "side": "left",
+        "kind": "mil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "k",
+        "label": "ラーヴル・|コルニーロフ",
+        "side": "right",
+        "kind": "mil"
+      },
+      {
+        "id": "d",
+        "label": "ディクゴフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "kp",
+        "label": "フレゴント・|クレピコフ",
+        "side": "right",
+        "kind": "gov"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "店を守る",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "w",
+        "label": "負傷者を助ける",
+        "type": "support"
+      },
+      {
+        "a": "s",
+        "b": "k",
+        "label": "政権と軍の衝突",
+        "type": "conflict"
+      },
+      {
+        "a": "s",
+        "b": "d",
+        "label": "古参の協力",
+        "type": "support"
+      },
+      {
+        "a": "s",
+        "b": "kp",
+        "label": "治安側の連携",
+        "type": "work"
+      },
+      {
+        "a": "k",
+        "b": "w",
+        "label": "軍の動乱が波及",
+        "type": "indirect"
+      }
+    ]
+  },
+  {
+    "chapter": 5,
+    "summary": "新体制の形成と軍・司法の再編。市井では日々の仕事が続く。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "v",
+        "label": "ヴェーラ",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "d",
+        "label": "ディクゴフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "wr",
+        "label": "ピョートル・|ヴラーンゲリ",
+        "side": "right",
+        "kind": "mil"
+      },
+      {
+        "id": "den",
+        "label": "アントン・|デニーキン",
+        "side": "right",
+        "kind": "mil"
+      },
+      {
+        "id": "vs",
+        "label": "ヴィシェスラフツェフ",
+        "side": "right",
+        "kind": "gov"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "生活と仕事を守る",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "v",
+        "label": "本を介した交流",
+        "type": "support"
+      },
+      {
+        "a": "s",
+        "b": "d",
+        "label": "古参派の信頼",
+        "type": "support"
+      },
+      {
+        "a": "s",
+        "b": "wr",
+        "label": "軍指導部を再編",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "den",
+        "label": "軍の人事",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "vs",
+        "label": "司法制度の再編",
+        "type": "work"
+      }
+    ]
+  },
+  {
+    "chapter": 6,
+    "summary": "ドイツとの経済的な結びつきが切れ、仕入れ・雇用・国家復興に影響する。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "i",
+        "label": "イワン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "v",
+        "label": "ヴェーラ",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "mill",
+        "label": "製粉所",
+        "side": "right",
+        "kind": "org"
+      },
+      {
+        "id": "rail",
+        "label": "鉄道修理工場",
+        "side": "right",
+        "kind": "org"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "仕入れを任される",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "i",
+        "label": "労働者仲間の交流",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "v",
+        "label": "親交が続く",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "mill",
+        "label": "小麦粉の交渉",
+        "type": "work"
+      },
+      {
+        "a": "i",
+        "b": "rail",
+        "label": "再雇用",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "rail",
+        "label": "復興事業の影響",
+        "type": "indirect"
+      }
+    ]
+  },
+  {
+    "chapter": 7,
+    "summary": "外国資本の国有化が進み、政府・実業家・市井の人々の利害が交差する。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "v",
+        "label": "ヴェーラ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "gr",
+        "label": "ロマン・|グレボフ",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "vo",
+        "label": "アレクサンドル・|ヴォズネセンスキー",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "capital",
+        "label": "国内の資本家",
+        "side": "right",
+        "kind": "org"
+      },
+      {
+        "id": "foreign",
+        "label": "接収対象の|外国企業",
+        "side": "right",
+        "kind": "org"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "店を支える",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "v",
+        "label": "仕事をめぐる対話",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "gr",
+        "label": "取引条件で警戒",
+        "type": "conflict"
+      },
+      {
+        "a": "s",
+        "b": "vo",
+        "label": "国有化を推進",
+        "type": "work"
+      },
+      {
+        "a": "vo",
+        "b": "foreign",
+        "label": "接収・管理",
+        "type": "work"
+      },
+      {
+        "a": "capital",
+        "b": "foreign",
+        "label": "所有関係が変化",
+        "type": "indirect"
+      }
+    ]
+  },
+  {
+    "chapter": 8,
+    "summary": "リャザンの農地改革を巡り、家族・農民・政府の利害の違いが明らかになる。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "se",
+        "label": "セミョーン・|カリーニン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "f",
+        "label": "フョードル・|カリーニン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "el",
+        "label": "エレーナ・|カリーニナ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "ma",
+        "label": "マリヤ・|クズネツォワ",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "ag",
+        "label": "パーヴェル・|アゲーエフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "wr",
+        "label": "ピョートル・|ヴラーンゲリ",
+        "side": "right",
+        "kind": "mil"
+      },
+      {
+        "id": "council",
+        "label": "土地分配評議会",
+        "side": "right",
+        "kind": "org"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "se",
+        "label": "故郷への同行",
+        "type": "support"
+      },
+      {
+        "a": "se",
+        "b": "f",
+        "label": "父と息子",
+        "type": "family"
+      },
+      {
+        "a": "f",
+        "b": "el",
+        "label": "夫婦",
+        "type": "family"
+      },
+      {
+        "a": "f",
+        "b": "ma",
+        "label": "土地への異なる立場",
+        "type": "conflict"
+      },
+      {
+        "a": "s",
+        "b": "ag",
+        "label": "農地改革を進める",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "wr",
+        "label": "軍人の土地で対立",
+        "type": "conflict"
+      },
+      {
+        "a": "ag",
+        "b": "council",
+        "label": "改革の実施",
+        "type": "work"
+      }
+    ]
+  },
+  {
+    "chapter": 9,
+    "summary": "労働軍と復興計画の進展を、現場で働く人々の暮らしから描く。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "st",
+        "label": "ステパン・|モロゾフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "po",
+        "label": "ミハイル・|ポポフ",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "vo",
+        "label": "ヴォズネセンスキー",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "wr",
+        "label": "ピョートル・|ヴラーンゲリ",
+        "side": "right",
+        "kind": "mil"
+      },
+      {
+        "id": "labor",
+        "label": "労働軍",
+        "side": "right",
+        "kind": "org"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "建設現場への納品",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "st",
+        "label": "再会・手紙",
+        "type": "support"
+      },
+      {
+        "a": "st",
+        "b": "po",
+        "label": "先輩と若手",
+        "type": "work"
+      },
+      {
+        "a": "st",
+        "b": "labor",
+        "label": "現場の労働者",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "vo",
+        "label": "国家計画を指導",
+        "type": "work"
+      },
+      {
+        "a": "vo",
+        "b": "wr",
+        "label": "予算配分で対立",
+        "type": "conflict"
+      },
+      {
+        "a": "vo",
+        "b": "labor",
+        "label": "復興計画の実施",
+        "type": "work"
+      }
+    ]
+  },
+  {
+    "chapter": 10,
+    "summary": "労働軍の待遇とアラシュ自治国の土地・移住問題が政権の課題となる。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "st",
+        "label": "ステパン・|モロゾフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "ye",
+        "label": "アリムハン・|イェルメコフ",
+        "side": "left",
+        "kind": "opp"
+      },
+      {
+        "id": "ta",
+        "label": "ヴァリドハン・|タナチェフ",
+        "side": "left",
+        "kind": "opp"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "ag",
+        "label": "パーヴェル・|アゲーエフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "labor",
+        "label": "労働軍の運営",
+        "side": "right",
+        "kind": "org"
+      },
+      {
+        "id": "settle",
+        "label": "中央の移住政策",
+        "side": "right",
+        "kind": "org"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "st",
+        "label": "待遇問題を知る",
+        "type": "support"
+      },
+      {
+        "a": "st",
+        "b": "labor",
+        "label": "賃金をめぐる摩擦",
+        "type": "conflict"
+      },
+      {
+        "a": "ye",
+        "b": "ta",
+        "label": "自治を守る協力",
+        "type": "support"
+      },
+      {
+        "a": "s",
+        "b": "ag",
+        "label": "農業・移住の協議",
+        "type": "work"
+      },
+      {
+        "a": "ag",
+        "b": "settle",
+        "label": "移住を計画",
+        "type": "work"
+      },
+      {
+        "a": "settle",
+        "b": "ye",
+        "label": "現地との軋轢",
+        "type": "conflict"
+      }
+    ]
+  },
+  {
+    "chapter": 11,
+    "summary": "移住者・カザフ人牧民・自治政府・モスクワの判断が、一つの危機へ近づく。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "v",
+        "label": "ヴェーラ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "se",
+        "label": "セミョーン・|カリーニン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "bo",
+        "label": "ボロディン一家",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "ag",
+        "label": "パーヴェル・|アゲーエフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "ye",
+        "label": "アリムハン・|イェルメコフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "ta",
+        "label": "ヴァリドハン・|タナチェフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "sa",
+        "label": "サドィク・|アマンジョロフ",
+        "side": "right",
+        "kind": "mil"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "v",
+        "label": "信頼と親交",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "se",
+        "label": "仕事仲間・先輩",
+        "type": "work"
+      },
+      {
+        "a": "se",
+        "b": "bo",
+        "label": "故郷の縁・見送り",
+        "type": "support"
+      },
+      {
+        "a": "s",
+        "b": "ag",
+        "label": "移住を続け再調査",
+        "type": "work"
+      },
+      {
+        "a": "ye",
+        "b": "ta",
+        "label": "自治維持で協力",
+        "type": "support"
+      },
+      {
+        "a": "ye",
+        "b": "sa",
+        "label": "交渉と武装で方針に差",
+        "type": "indirect"
+      },
+      {
+        "a": "s",
+        "b": "ye",
+        "label": "中央と自治の緊張",
+        "type": "conflict"
+      }
+    ]
+  }
+];
