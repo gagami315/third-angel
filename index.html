@@ -150,12 +150,12 @@ html{touch-action:manipulation}
 
 
 /* 各章の冒頭に置く1930年代の記録写真風創作挿絵 */
-.chapter-illustration{max-width:720px;margin:-10px auto 48px}
+.chapter-illustration{max-width:720px;margin:30px auto 44px}
 .chapter-illustration>button{display:block;width:100%;padding:0;overflow:hidden;border:1px solid var(--border);border-radius:9px;background:var(--soft);cursor:zoom-in;text-align:left}
 .chapter-illustration img{display:block;width:100%;height:auto;aspect-ratio:720/430;object-fit:cover;filter:grayscale(1) contrast(1.03)}
 .chapter-illustration button:hover img{filter:grayscale(1) contrast(1.07)}
 .chapter-illustration figcaption{margin:9px 2px 0;color:var(--muted);font-size:11px;line-height:1.6;text-align:center}
-@media(max-width:600px){.chapter-illustration{margin:-16px auto 34px}.chapter-illustration figcaption{font-size:10px}}
+@media(max-width:600px){.chapter-illustration{margin:24px auto 36px}.chapter-illustration figcaption{font-size:10px}}
 
 /* 画像拡大は同じページで開く */
 .illustration-lightbox{position:fixed;inset:0;max-width:none;max-height:none;width:100vw;height:100dvh;margin:0;padding:24px 16px;border:0;background:rgba(9,9,10,.96);color:#f7f6f2;box-sizing:border-box;overflow:auto;overscroll-behavior:contain}
@@ -782,7 +782,29 @@ window.STORY = {
   };
   function home(){const last=load('last',null);const lastc=last?S.chapters.find(c=>c.id===last.chapter&&c.status!=='planned'):null;const saved=load('bookmark',null);const savedc=saved?S.chapters.find(c=>c.id===saved.chapter&&c.status!=='planned'):null;const main=`<div class="homepage"><div class="hero"><div class="eyebrow">KAISERREICH FAN NOVEL</div><h1 class="hero-title">第三の天使</h1><span class="hero-line"></span><p class="hero-lead">${clean(S.subtitle)}</p><a class="primary" href="#/chapter/1">第一章から読む　→</a>${lastc?` <button class="secondary" id="resume">前回の続きから</button>`:''}${savedc?` <button class="secondary" id="resume-bookmark">🔖 栞の位置から再開（第${savedc.id}章）</button>`:''}</div>${introduction}<section class="cast-invite"><div><strong>登場人物紹介</strong><p>パン屋の青年からロシアの指導者まで。読み終えた章までの登場人物を、変化する紹介文と白黒肖像で紹介します。</p></div><a class="secondary" href="#/characters">人物を見る　→</a></section><section class="cast-invite"><div><strong>人物相関図</strong><p>読了した章までの人間関係を、統一デザインの相関図で確認できます。</p></div><a class="secondary" href="#/relationships">相関図を見る →</a></section><div class="section-heading"><h2>目次</h2><small>全35章・7部構成</small></div><div class="parts">${contentsHTML()}</div><p class="no-available">※第1章は保存されていた冒頭部分を基に再構成した版です。第1～12章を公開中。第13章以降も執筆後に順次追加します。</p></div>`;app.innerHTML=main;if(lastc)$('#resume').onclick=()=>{location.hash=`#/chapter/${lastc.id}`;setTimeout(()=>window.scrollTo(0,last.y||0),60)};if(savedc)$('#resume-bookmark').onclick=goToBookmark;document.title='第三の天使｜目次';window.scrollTo(0,0)}
   // 章内の見出し・段落に安定した番号を付け、栞からピンポイントで戻れるようにする。
-  function paragraphs(t){return t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map((x,i)=>{let n=x.replace(/^　+/,'').trim(),anchor=` data-reader-block="${i}"`;if(/^### [一二三四五六七八九十]+$/.test(n))return `<h2 class="reader-section"${anchor}>${clean(n.substring(4))}</h2>`;if(/^\d{4}年\d+月(?:\d+日)?/.test(n)&&!n.includes('。'))return `<p class="dateline"${anchor}>${clean(n)}</p>`;if(n==='＊'||n==='* * *')return `<p class="scene"${anchor}>＊　＊　＊</p>`;return `<p${anchor}>${clean(n).replace(/\n/g,'<span aria-hidden="true">　</span>')}</p>`}).join('')}
+  function paragraphs(t,chapter){
+    const point=chapter&&ILLUSTRATION_PLACEMENTS[chapter.id];
+    let illustrationUsed=false;
+    const result=t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map((x,i)=>{
+      const n=x.replace(/^　+/,'').trim(),anchor=` data-reader-block="${i}"`;
+      let node;
+      if(/^### [一二三四五六七八九十]+$/.test(n))node=`<h2 class="reader-section"${anchor}>${clean(n.substring(4))}</h2>`;
+      else if(/^\d{4}年\d+月(?:\d+日)?/.test(n)&&!n.includes('。'))node=`<p class="dateline"${anchor}>${clean(n)}</p>`;
+      else if(n==='＊'||n==='* * *')node=`<p class="scene"${anchor}>＊　＊　＊</p>`;
+      else node=`<p${anchor}>${clean(n).replace(/\n/g,'<span aria-hidden="true">　</span>')}</p>`;
+      if(point&&n.includes(point.phrase)){
+        if(illustrationUsed)console.warn('挿絵の位置が複数箇所に一致しました：第'+chapter.id+'章');
+        else{
+          illustrationUsed=true;
+          const figure=chapterIllustration(chapter);
+          return point.side==='before'?figure+node:node+figure;
+        }
+      }
+      return node;
+    }).join('');
+    if(point&&!illustrationUsed)console.warn('挿絵に対応する本文が見つかりません：第'+chapter.id+'章');
+    return result;
+  }
   let pendingBookmarkRestore=null;
   const bookmarkGuide=()=>Math.max(76,Math.min(118,Math.round(window.innerHeight*.16)));
   function currentReaderBookmark(chapter){
@@ -820,6 +842,9 @@ window.STORY = {
     pendingBookmarkRestore=saved;
     location.hash=target;
   }
+  // 各章で挿絵が描く場面に紐づける。章冒頭ではなく、この段落の前後に差し込む。
+  // 内容が書き換わって対応段落が消えた場合、意図しない場所に画像を出さない。
+  const ILLUSTRATION_PLACEMENTS={"1":{"phrase":"薄暗い作業場に橙色の光が広がる。","side":"after"},"2":{"phrase":"彼女は二つ買うつもりだったパンを一つ棚に戻した。","side":"after"},"3":{"phrase":"首都では、銀行の前に預金者が列を作っている。","side":"after"},"4":{"phrase":"通りには兵士が現れ、通行人を建物の中へ入れるよう命じていた。","side":"after"},"5":{"phrase":"礼服の将校、古い外套を着た退役軍人、黒い腕章を巻いた兵士たち。","side":"after"},"6":{"phrase":"煉瓦造りの建物が三棟並び、背の高い煙突から灰色の煙が上がっている。","side":"after"},"7":{"phrase":"祝祭と仕事は同じ夜の別の顔だった。","side":"before"},"8":{"phrase":"日に焼けた顔には深い皺が刻まれ、片方の手が少し不自由らしかった。","side":"after"},"9":{"phrase":"掘削機が動いている。人夫が土を運び、測量士が図面を広げている。","side":"after"},"10":{"phrase":"農業大臣パーヴェル・アゲーエフは言った。","side":"after"},"11":{"phrase":"ボロディン一家は待合室の隅にいた。","side":"after"},"12":{"phrase":"やがて、牧民たちが姿を見せた。","side":"after"}};
   const ILLUSTRATION_CAPTIONS={"1":"早朝のモスクワ、アレクセイとグリゴリーのパン屋","2":"パン屋の値上げと、それを見つめる市民","3":"ブラックマンデーに揺れる工業都市の労働者","4":"軍の動くモスクワの路上","5":"反乱の後、墓地に集う人々","6":"製粉所での仕入れと取引","7":"海外情勢を報じる新聞","8":"リャザンの農村と土地をめぐる生活","9":"ヴォスホート計画、運河建設に従事する労働者","10":"国家事業と改革を協議する政府関係者","11":"中央アジアへ向かう移住者たち","12":"セミレチエの草原に続く道"};
   function chapterIllustration(c){
     const caption=ILLUSTRATION_CAPTIONS[c.id];
@@ -849,7 +874,7 @@ window.STORY = {
     illustrationDialog.showModal();
     document.body.classList.add('illustration-lightbox-open');
   });
-  function view(id){const c=S.chapters.find(x=>x.id===id);if(!c||c.status==='planned'){location.hash='#/';return}const p=S.parts[c.part];let previous=readable.filter(x=>x.id<id).at(-1),next=readable.find(x=>x.id>id);app.innerHTML=`<article class="reader"><button class="reader-bookmark-fab" id="bookmark-float" type="button" aria-label="現在の読書位置に栞を挟む">🔖 栞を挟む</button><div class="breadcrumb"><a href="#/">目次</a><span>›</span><span>${clean(p.name)}　${clean(p.title)}</span></div><header class="reader-head"><div class="reader-part">${clean(p.name)}　${clean(p.title)}</div><h1 class="reader-title">${clean(chapterLabel(c))}</h1><div class="reader-date">${clean(c.date)}</div><div class="rule"></div></header>${chapterIllustration(c)}${c.status==='excerpt'?'<div class="excerpt-alert">試読版：この章は既存原稿の冒頭のみを掲載しています。</div>':''}<div class="prose" id="prose">${paragraphs(c.body)}<p class="ending">―― ${clean(chapterLabel(c))}　${c.status==='excerpt'?'抜粋ここまで':'了'} ――</p></div><div class="complete-chapter"><strong>この章を読み終えましたか？</strong><p>読了すると登場人物紹介が更新され、この章までの出来事が反映されます。</p><button class="secondary read-done" id="mark-read" type="button" ${id<=readThrough?'disabled':''}>${id<=readThrough?'✓ 読了済み':'✓ 第'+id+'章を読了にする'}</button><div><a href="#/characters">登場人物紹介を確認する →</a><div><a href="#/relationships/${id}">第${id}章の相関図を見る →</a></div></div></div><nav class="reader-actions" aria-label="章を移動"><${previous?'a':'button disabled'} class="nav-btn" ${previous?`href="#/chapter/${previous.id}"`:''}><span class="mini-label">← 前の章</span>${previous?clean(previous.title):'最初の章'}</${previous?'a':'button'}><${next?'a':'button disabled'} class="nav-btn" ${next?`href="#/chapter/${next.id}"`:''}><span class="mini-label">次の章 →</span>${next?clean(next.title):'続きは執筆予定'}</${next?'a':'button'}></nav><div class="tools-row"><button class="text-btn" id="bookmark">🔖 ここをしおりに保存</button><a class="text-btn" href="#/">目次に戻る</a></div><div class="back-top"><button class="text-btn" id="top">ページ先頭へ ↑</button></div></article>`;document.title=chapterLabel(c)+'｜第三の天使';const saveBookmark=()=>{store('bookmark',currentReaderBookmark(c.id));for(const [selector,label] of [['#bookmark','🔖 ここをしおりに保存'],['#bookmark-float','🔖 栞を挟む']]){const button=$(selector);if(!button)continue;button.textContent='✓ この位置を保存しました';setTimeout(()=>{if(button.isConnected)button.textContent=label},1600)}};$('#bookmark').onclick=saveBookmark;$('#bookmark-float').onclick=saveBookmark;$('#top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('#mark-read').onclick=()=>{setReadThrough(id);const b=$('#mark-read');b.textContent='✓ 読了済み';b.disabled=true};if(next){const nxt=document.querySelector(`.reader-actions a[href="#/chapter/${next.id}"]`);if(nxt)nxt.addEventListener('click',()=>setReadThrough(id))}window.scrollTo(0,0);store('last',{chapter:c.id,y:0});if(pendingBookmarkRestore&&pendingBookmarkRestore.chapter===c.id){const saved=pendingBookmarkRestore;pendingBookmarkRestore=null;requestAnimationFrame(()=>restoreBookmark(saved))}}
+  function view(id){const c=S.chapters.find(x=>x.id===id);if(!c||c.status==='planned'){location.hash='#/';return}const p=S.parts[c.part];let previous=readable.filter(x=>x.id<id).at(-1),next=readable.find(x=>x.id>id);app.innerHTML=`<article class="reader"><button class="reader-bookmark-fab" id="bookmark-float" type="button" aria-label="現在の読書位置に栞を挟む">🔖 栞を挟む</button><div class="breadcrumb"><a href="#/">目次</a><span>›</span><span>${clean(p.name)}　${clean(p.title)}</span></div><header class="reader-head"><div class="reader-part">${clean(p.name)}　${clean(p.title)}</div><h1 class="reader-title">${clean(chapterLabel(c))}</h1><div class="reader-date">${clean(c.date)}</div><div class="rule"></div></header>${c.status==='excerpt'?'<div class="excerpt-alert">試読版：この章は既存原稿の冒頭のみを掲載しています。</div>':''}<div class="prose" id="prose">${paragraphs(c.body,c)}<p class="ending">―― ${clean(chapterLabel(c))}　${c.status==='excerpt'?'抜粋ここまで':'了'} ――</p></div><div class="complete-chapter"><strong>この章を読み終えましたか？</strong><p>読了すると登場人物紹介が更新され、この章までの出来事が反映されます。</p><button class="secondary read-done" id="mark-read" type="button" ${id<=readThrough?'disabled':''}>${id<=readThrough?'✓ 読了済み':'✓ 第'+id+'章を読了にする'}</button><div><a href="#/characters">登場人物紹介を確認する →</a><div><a href="#/relationships/${id}">第${id}章の相関図を見る →</a></div></div></div><nav class="reader-actions" aria-label="章を移動"><${previous?'a':'button disabled'} class="nav-btn" ${previous?`href="#/chapter/${previous.id}"`:''}><span class="mini-label">← 前の章</span>${previous?clean(previous.title):'最初の章'}</${previous?'a':'button'}><${next?'a':'button disabled'} class="nav-btn" ${next?`href="#/chapter/${next.id}"`:''}><span class="mini-label">次の章 →</span>${next?clean(next.title):'続きは執筆予定'}</${next?'a':'button'}></nav><div class="tools-row"><button class="text-btn" id="bookmark">🔖 ここをしおりに保存</button><a class="text-btn" href="#/">目次に戻る</a></div><div class="back-top"><button class="text-btn" id="top">ページ先頭へ ↑</button></div></article>`;document.title=chapterLabel(c)+'｜第三の天使';const saveBookmark=()=>{store('bookmark',currentReaderBookmark(c.id));for(const [selector,label] of [['#bookmark','🔖 ここをしおりに保存'],['#bookmark-float','🔖 栞を挟む']]){const button=$(selector);if(!button)continue;button.textContent='✓ この位置を保存しました';setTimeout(()=>{if(button.isConnected)button.textContent=label},1600)}};$('#bookmark').onclick=saveBookmark;$('#bookmark-float').onclick=saveBookmark;$('#top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('#mark-read').onclick=()=>{setReadThrough(id);const b=$('#mark-read');b.textContent='✓ 読了済み';b.disabled=true};if(next){const nxt=document.querySelector(`.reader-actions a[href="#/chapter/${next.id}"]`);if(nxt)nxt.addEventListener('click',()=>setReadThrough(id))}window.scrollTo(0,0);store('last',{chapter:c.id,y:0});if(pendingBookmarkRestore&&pendingBookmarkRestore.chapter===c.id){const saved=pendingBookmarkRestore;pendingBookmarkRestore=null;requestAnimationFrame(()=>restoreBookmark(saved))}}
   function route(){closeIllustration();closePanel();const m=location.hash.match(/^#\/chapter\/(\d+)$/),rel=location.hash.match(/^#\/relationships(?:\/(\d+))?$/);if(m)view(Number(m[1]));else if(rel)relationshipsPage(rel[1]?Number(rel[1]):null);else if(location.hash==='#/characters')characters();else home();updateProgress()}
   window.addEventListener('hashchange',route);
   let scheduled=false;window.addEventListener('scroll',()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;updateProgress();const m=location.hash.match(/^#\/chapter\/(\d+)$/);if(m)store('last',{chapter:Number(m[1]),y:window.scrollY})})},{passive:true});
