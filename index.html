@@ -174,7 +174,7 @@ html{touch-action:manipulation}
     <div class="setting-group"><p>文字サイズ</p><div class="seg-row"><button id="font-minus" class="setting-btn" aria-label="文字を小さく">A−</button><output id="font-current" aria-live="polite">17px</output><button id="font-plus" class="setting-btn" aria-label="文字を大きく">A＋</button></div></div>
     <div class="setting-group"><p>行間</p><div class="seg-row"><button id="line-minus" class="setting-btn">狭く</button><output id="line-current" aria-live="polite">1.95</output><button id="line-plus" class="setting-btn">広く</button></div></div>
     <div class="setting-group"><p>背景色</p><div class="theme-row"><button class="theme-pick" data-settheme="light"><span class="theme-dot t-light"></span>白</button><button class="theme-pick" data-settheme="sepia"><span class="theme-dot t-sepia"></span>生成り</button><button class="theme-pick" data-settheme="dark"><span class="theme-dot t-dark"></span>夜間</button></div></div>
-    <p class="panel-note">設定と読書位置は、このブラウザ内に保存されます。</p>
+    <div class="setting-group"><p>読書データの引き継ぎ</p><div class="seg-row" style="flex-wrap:wrap;gap:8px"><button id="export-reading" type="button" class="setting-btn">バックアップをコピー</button><button id="import-reading" type="button" class="setting-btn">バックアップを復元</button></div><p class="panel-note" id="transfer-status" role="status" aria-live="polite">サイトURLを変更する前にコピーし、変更後に復元してください。栞・読了章・前回の読書位置を引き継げます。</p></div><p class="panel-note">設定と読書位置は、このブラウザ内に保存されます。</p>
   </aside>
   <main id="app" tabindex="-1"></main>
   <footer class="footer"><p>『第三の天使』　Kaiserreichの世界観を題材とした非公式ファンフィクション</p><p>原作ゲーム・制作チームとは無関係の創作作品です。</p></footer>
@@ -725,6 +725,34 @@ window.STORY = {
     window.scrollTo(0,0);
   }
 
+  // GitHub Pages のホスト変更では localStorage が引き継がれないため、手動の安全な移行手段を提供する。
+  $('#export-reading').onclick=()=>{
+    const payload=JSON.stringify({kind:'third-angel-reading',version:1,bookmark:load('bookmark',null),last:load('last',null),readThrough:readThrough,theme,font,line});
+    const status=$('#transfer-status');
+    const fallback=()=>{window.prompt('このコードをコピーして、新しいURLの「バックアップを復元」に貼り付けてください。',payload);status.textContent='バックアップコードを表示しました。コピーして保存してください。'};
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(payload).then(()=>{status.textContent='✓ バックアップコードをコピーしました。新しいURLで「復元」を押してください。'}).catch(fallback);
+    }else fallback();
+  };
+  $('#import-reading').onclick=()=>{
+    const input=window.prompt('コピーした読書データのバックアップコードを貼り付けてください。');
+    if(!input)return;
+    const status=$('#transfer-status');
+    try{
+      const data=JSON.parse(input);
+      if(!data||data.kind!=='third-angel-reading'||data.version!==1)throw Error('形式が違います');
+      const isChapter=n=>Number.isInteger(n)&&n>=1&&n<=maxPublishedChapter;
+      if(data.bookmark&&isChapter(data.bookmark.chapter)&&Number.isFinite(Number(data.bookmark.y)))store('bookmark',data.bookmark);
+      if(data.last&&isChapter(data.last.chapter)&&Number.isFinite(Number(data.last.y)))store('last',data.last);
+      if(Number.isInteger(data.readThrough)&&data.readThrough>=0&&data.readThrough<=maxPublishedChapter){readThrough=data.readThrough;store('readThrough',readThrough)}
+      if(['light','sepia','dark'].includes(data.theme))theme=data.theme;
+      if(Number.isFinite(data.font))font=clamp(data.font,14,25);
+      if(Number.isFinite(data.line))line=clamp(data.line,1.55,2.5);
+      settings();
+      status.textContent='✓ 栞と読書の記録を復元しました。目次で確認できます。';
+      if(location.hash==='#/'||!location.hash)home();
+    }catch(e){status.textContent='復元できませんでした。バックアップコードを確認してください。'}
+  };
   function home(){const last=load('last',null);const lastc=last?S.chapters.find(c=>c.id===last.chapter&&c.status!=='planned'):null;const saved=load('bookmark',null);const savedc=saved?S.chapters.find(c=>c.id===saved.chapter&&c.status!=='planned'):null;const main=`<div class="homepage"><div class="hero"><div class="eyebrow">KAISERREICH FAN NOVEL</div><h1 class="hero-title">第三の天使</h1><span class="hero-line"></span><p class="hero-lead">${clean(S.subtitle)}</p><a class="primary" href="#/chapter/1">第一章から読む　→</a>${lastc?` <button class="secondary" id="resume">前回の続きから</button>`:''}${savedc?` <button class="secondary" id="resume-bookmark">🔖 栞の位置から再開（第${savedc.id}章）</button>`:''}</div>${introduction}<section class="cast-invite"><div><strong>登場人物紹介</strong><p>パン屋の青年からロシアの指導者まで。読み終えた章までの登場人物を、変化する紹介文と白黒肖像で紹介します。</p></div><a class="secondary" href="#/characters">人物を見る　→</a></section><section class="cast-invite"><div><strong>人物相関図</strong><p>読了した章までの人間関係を、統一デザインの相関図で確認できます。</p></div><a class="secondary" href="#/relationships">相関図を見る →</a></section><div class="section-heading"><h2>目次</h2><small>全35章・7部構成</small></div><div class="parts">${contentsHTML()}</div><p class="no-available">※第1章は保存されていた冒頭部分を基に再構成した版です。第1～12章を公開中。第13章以降も執筆後に順次追加します。</p></div>`;app.innerHTML=main;if(lastc)$('#resume').onclick=()=>{location.hash=`#/chapter/${lastc.id}`;setTimeout(()=>window.scrollTo(0,last.y||0),60)};if(savedc)$('#resume-bookmark').onclick=goToBookmark;document.title='第三の天使｜目次';window.scrollTo(0,0)}
   // 章内の見出し・段落に安定した番号を付け、栞からピンポイントで戻れるようにする。
   function paragraphs(t){return t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map((x,i)=>{let n=x.replace(/^　+/,'').trim(),anchor=` data-reader-block="${i}"`;if(/^### [一二三四五六七八九十]+$/.test(n))return `<h2 class="reader-section"${anchor}>${clean(n.substring(4))}</h2>`;if(/^\d{4}年\d+月(?:\d+日)?/.test(n)&&!n.includes('。'))return `<p class="dateline"${anchor}>${clean(n)}</p>`;if(n==='＊'||n==='* * *')return `<p class="scene"${anchor}>＊　＊　＊</p>`;return `<p${anchor}>${clean(n).replace(/\n/g,'<span aria-hidden="true">　</span>')}</p>`}).join('')}
