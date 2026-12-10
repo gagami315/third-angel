@@ -501,7 +501,9 @@ window.STORY = {
     return current;
   }
   function characters(){
-    const unlocked=CAST_CATALOG.filter(p=>p.first<=readThrough);
+      // 本文の登場履歴は残し、今後の主要な役割を終えた人物のみ肖像一覧から除外する。
+  const CAST_PORTRAIT_ARCHIVED=new Set(["ロマン・アンドレーエヴィチ・グレボフ","ハインリヒ・ケラー","ボリス・ヴィシェスラフツェフ","リュドミラ・フェドセーエヴァ","ウラジーミル・ナボコフ","ヴィクトル・チェルノフ","ラーヴル・コルニーロフ","フョードル・カリーニン","エレーナ・カリーニナ","マリヤ・クズネツォワ","ミハイル・ザイツェフ"]);
+  const unlocked=CAST_CATALOG.filter(p=>p.first<=readThrough && !CAST_PORTRAIT_ARCHIVED.has(p.name));
     const groupHtml=CAST_GROUPS.map((group,i)=>{
       const members=unlocked.filter(p=>p.group===group);
       if(!members.length)return '';
