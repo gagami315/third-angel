@@ -32,6 +32,7 @@
 
 ## サイト実装
 - 正本サイト：https://gagami315.github.io/third-angel/
+- URLを `TheThirdRussia.github.io/third-angel/` に変更したいとのユーザー指定あり。ただしアカウント名変更は本人操作が必要で未完了。現行リンクを誤って書き換えない。詳細と読書データ引き継ぎ方法は `story/SITE_URL_MIGRATION.md` を参照。
 - 本文と章メタデータは index.html の章配列。新章を planned→published に変更し、既存の章・スタイルを保持。
 - 人物紹介は index.html 内 CAST_CATALOG。新規主要人物のみ適切に登録し、肖像のない人物は「肖像準備中」とする（既存画像を流用しない）。
 - 章別相関図は assets/relationship-data.js。既存の円形レイアウト、アレクセイ・サヴィンコフそれぞれ中心の構成を維持。
