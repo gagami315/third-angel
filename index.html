@@ -83,6 +83,53 @@ html{touch-action:manipulation}
 
 /* 古いスプライト境界の白線を避け、各人物を切り出した画像として表示する */
 .cast-photo-individual{background-size:cover!important;background-position:center!important}
+
+/* All chapter relationship maps use one fixed visual template. */
+.relationships-page{max-width:1160px;margin:auto;padding:42px 22px 95px}
+.rel-header{text-align:center;margin:35px auto 28px}
+.rel-header h1{font:500 clamp(28px,5vw,42px)/1.5 "Yu Mincho",serif;letter-spacing:.1em;margin:10px}
+.rel-header p{font-size:13px;color:var(--muted);line-height:1.8}
+.rel-controls{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:13px;margin:18px 0 27px}
+.rel-controls label{font-size:13px;font-weight:600}
+.rel-controls select{font:inherit;font-size:13px;max-width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--text)}
+.rel-board{background:#1b1d22;border:1px solid #9b835f;border-radius:13px;padding:15px 8px 8px;box-shadow:0 12px 35px #0002}
+.rel-board-title{font:500 17px "Yu Mincho",serif;text-align:center;color:#e9dbc1;letter-spacing:.1em;padding:8px 0}
+.rel-board-summary{text-align:center;color:#bfb5a5;font-size:12px;margin:4px 0 10px}
+.rel-pan{overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}
+.rel-graph{width:100%;min-width:840px;height:auto;display:block}
+.rel-zone{fill:#242a30;stroke:#766d61;stroke-width:1.5}
+.rel-zone.left{fill:#232e2d}.rel-zone.right{fill:#242b37}
+.rel-zone-text{fill:#ddc59c;font:500 21px "Yu Mincho",serif;letter-spacing:2px}
+.rel-node rect{stroke-width:2}
+.rel-node.civil rect{fill:#39574a;stroke:#9cb59f}
+.rel-node.gov rect{fill:#3b526b;stroke:#a6bbc8}
+.rel-node.opp rect{fill:#604b59;stroke:#bea5b4}
+.rel-node.mil rect{fill:#695d48;stroke:#c7ae84}
+.rel-node.org rect{fill:#4c5060;stroke:#aeb2c1}
+.rel-node text{fill:#f4f1eb;font:500 20px "Yu Mincho",serif}
+.rel-edge{fill:none;stroke-width:3;stroke-linecap:round;opacity:.92}
+.rel-edge.support{stroke:#e0c18b}
+.rel-edge.work{stroke:#a2caba}
+.rel-edge.family{stroke:#e2afc4}
+.rel-edge.conflict{stroke:#e39996;stroke-dasharray:10 7}
+.rel-edge.indirect{stroke:#bac0c9;stroke-dasharray:3 8}
+.rel-edge-label{fill:#eee6d8;stroke:#1b1d22;stroke-width:6;stroke-linejoin:round;paint-order:stroke;font:500 14px "Yu Gothic",sans-serif}
+.rel-legend{display:flex;justify-content:center;gap:9px 20px;flex-wrap:wrap;padding:8px 10px 16px}
+.rel-legend span{color:#ddd3c5;font-size:11px}
+.rel-legend i{display:inline-block;width:24px;border-top:3px solid;vertical-align:middle;margin-right:5px}
+.rel-legend .support{border-color:#e0c18b}.rel-legend .work{border-color:#a2caba}.rel-legend .family{border-color:#e2afc4}.rel-legend .conflict{border-color:#e39996;border-top-style:dashed}.rel-legend .indirect{border-color:#bac0c9;border-top-style:dotted}
+.rel-links{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rel-links li{border:1px solid var(--border);border-radius:9px;background:var(--panel);padding:12px 15px;font-size:12px;line-height:1.8}
+.rel-links strong{display:block;font-size:13px;font-weight:650}
+.rel-links small,.rel-footnote{color:var(--muted);font-size:12px}
+.rel-footnote{line-height:1.85}
+.rel-nav{display:flex;justify-content:space-between;gap:10px;margin-top:25px}
+.rel-nav a,.rel-nav span{padding:11px 13px;border:1px solid var(--border);border-radius:8px;font-size:13px}
+.rel-nav span{opacity:.5}
+.rel-locked{margin:50px auto;max-width:680px;padding:35px;border:1px solid var(--border);background:var(--panel);border-radius:12px;text-align:center;line-height:1.9}
+@media(max-width:720px){.relationships-page{padding:24px 14px 80px}.rel-links{grid-template-columns:1fr}.rel-board{padding:8px 4px}.rel-header{margin:23px auto}}
+@media(max-width:480px){.top-actions{gap:2px}.top-actions .top-link{font-size:11px;padding:6px 4px}.top-actions .icon-button{width:35px;height:35px}}
+
 </style>
 
 </head>
@@ -93,7 +140,7 @@ html{touch-action:manipulation}
       <a href="#/" class="brand" aria-label="第三の天使 ホームへ">
         <span class="brand-name">第三の天使</span><span class="brand-sub">THE THIRD ANGEL</span>
       </a>
-      <nav class="top-actions" aria-label="メイン操作"><a class="top-link" href="#/characters">人物紹介</a>
+      <nav class="top-actions" aria-label="メイン操作"><a class="top-link" href="#/characters">人物紹介</a><a class="top-link" href="#/relationships">相関図</a>
         <button type="button" class="icon-button" id="toc-toggle" aria-label="目次を開く" title="目次"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         <button type="button" class="icon-button" id="settings-toggle" aria-label="表示設定を開く" title="表示設定"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="3" fill="var(--paper)"/><circle cx="16" cy="17" r="3" fill="var(--paper)"/></svg></button>
       </nav>
@@ -449,6 +496,7 @@ window.STORY = {
 };
 
 </script>
+<script src="./assets/relationship-data.js"></script>
 <script>
 (()=>{
   'use strict';
@@ -567,7 +615,7 @@ window.STORY = {
       return `<section class="cast-group" aria-labelledby="cast-group-${i}"><div class="section-heading"><h2 id="cast-group-${i}">${clean(group)}</h2><small>${members.length}人</small></div><div class="cast-grid">${cards}</div></section>`;
     }).join('');
     const opts=['<option value="0">まだ読んでいない</option>'].concat(readable.map(c=>`<option value="${c.id}" ${c.id===readThrough?'selected':''}>第${c.id}章まで読了</option>`)).join('');
-    app.innerHTML=`<section class="cast-page"><nav class="breadcrumb"><a href="#/">目次</a><span>›</span><span>登場人物紹介</span></nav><header class="cast-header"><p class="eyebrow">CHARACTERS · THE THIRD ANGEL</p><h1>登場人物紹介</h1><p>物語を読み進めると重要人物が加わり、役割を終えた人物は一覧から退場します。紹介文も読了章に合わせて変化します。</p><div class="cast-progress"><label for="cast-chapter">読了した章</label><select id="cast-chapter" aria-label="人物紹介の進行状況">${opts}</select></div><p class="cast-progress-note">${readThrough?`第${readThrough}章までの内容を表示中。`:'まだ本文を読む前の紹介を表示中。'}章末の「読了にする」、または「次の章へ」で更新されます。既に読んだ方は上の欄で変更できます。</p><p class="cast-note">※紹介文には、指定した章までの出来事が含まれます。肖像はAI制作のイメージであり、実際の歴史写真ではありません。読了状況はこのブラウザに保存されます。</p></header>${groupHtml}<div class="back-top"><a class="secondary" href="#/">目次へ戻る</a></div></section>`;
+    app.innerHTML=`<section class="cast-page"><nav class="breadcrumb"><a href="#/">目次</a><span>›</span><span>登場人物紹介</span></nav><header class="cast-header"><p class="eyebrow">CHARACTERS · THE THIRD ANGEL</p><h1>登場人物紹介</h1><p>物語を読み進めると重要人物が加わり、役割を終えた人物は一覧から退場します。紹介文も読了章に合わせて変化します。</p><div class="cast-progress"><label for="cast-chapter">読了した章</label><select id="cast-chapter" aria-label="人物紹介の進行状況">${opts}</select></div><p class="cast-progress-note">${readThrough?`第${readThrough}章までの内容を表示中。`:'まだ本文を読む前の紹介を表示中。'}章末の「読了にする」、または「次の章へ」で更新されます。既に読んだ方は上の欄で変更できます。</p><p class="cast-note">※紹介文には、指定した章までの出来事が含まれます。肖像はAI制作のイメージであり、実際の歴史写真ではありません。読了状況はこのブラウザに保存されます。</p></header>${groupHtml}<div class="back-top"><a class="secondary" href="#/relationships">相関図を見る →</a>　<a class="secondary" href="#/">目次へ戻る</a></div></section>`;
     document.title='登場人物紹介｜第三の天使';
     $('#cast-chapter').onchange=e=>{setReadThrough(Number(e.target.value));characters()};
     applyIndividualPortraits();
@@ -575,10 +623,66 @@ window.STORY = {
   }
   fetch('./assets/portraits-hq.b64').then(r=>{if(!r.ok)throw Error('肖像画像を取得できません');return r.text()}).then(encoded=>{if(!encoded.startsWith('UklGR'))throw Error('画像データが不正です');document.documentElement.style.setProperty('--portraits','url("data:image/webp;base64,'+encoded.trim()+'")');prepareIndividualPortraits(encoded)}).catch(err=>console.warn('人物肖像の読込に失敗しました',err));
   fetch('./assets/portraits-extra.b64').then(r=>{if(!r.ok)throw Error('追加肖像画像を取得できません');return r.text()}).then(encoded=>{if(!encoded.trim().startsWith('UklGR'))throw Error('追加画像データが不正です');document.documentElement.style.setProperty('--portraits-extra','url("data:image/webp;base64,'+encoded.trim()+'")')}).catch(err=>console.warn('追加人物肖像の読込に失敗しました',err));
-  function home(){const last=load('last',null);const lastc=last?S.chapters.find(c=>c.id===last.chapter&&c.status!=='planned'):null;const main=`<div class="homepage"><div class="hero"><div class="eyebrow">KAISERREICH FAN NOVEL</div><h1 class="hero-title">第三の天使</h1><span class="hero-line"></span><p class="hero-lead">${clean(S.subtitle)}</p><a class="primary" href="#/chapter/1">第一章から読む　→</a>${lastc?` <button class="secondary" id="resume">前回の続きから</button>`:''}</div>${introduction}<section class="cast-invite"><div><strong>登場人物紹介</strong><p>パン屋の青年からロシアの指導者まで。読み終えた章までの登場人物を、変化する紹介文と白黒肖像で紹介します。</p></div><a class="secondary" href="#/characters">人物を見る　→</a></section><div class="section-heading"><h2>目次</h2><small>全35章・7部構成</small></div><div class="parts">${contentsHTML()}</div><p class="no-available">※第1章は保存されていた冒頭部分を基に再構成した版です。第1～11章を公開中。第11章以降も執筆後に順次追加します。</p></div>`;app.innerHTML=main;if(lastc)$('#resume').onclick=()=>{location.hash=`#/chapter/${lastc.id}`;setTimeout(()=>window.scrollTo(0,last.y||0),60)};document.title='第三の天使｜目次';window.scrollTo(0,0)}
+
+  function relationshipsPage(requested){
+    const max=Math.max(1,readThrough);
+    const id=requested?Math.trunc(Number(requested)):max;
+    const data=(window.THIRD_ANGEL_RELATIONS||[]).find(c=>c.chapter===id);
+    const chapter=S.chapters.find(c=>c.id===id);
+    if(id>max||!data||!chapter||chapter.status==='planned'){
+      const locked=id>max;
+      app.innerHTML='<section class="relationships-page"><nav class="breadcrumb"><a href="#/">目次</a><span>›</span>相関図</nav><div class="rel-locked"><h1>'+(locked?'未読の章の相関図です':'相関図は準備中です')+'</h1><p>'+(locked?'第'+id+'章の読了後に解放されます。ネタバレを防ぐための表示です。':'この章の人物関係を整理しています。')+'</p><a class="secondary" href="#/relationships">解放済みの相関図へ戻る</a></div></section>';
+      document.title='人物相関図｜第三の天使';window.scrollTo(0,0);return;
+    }
+    const nodes=data.left.concat(data.right);
+    const P={};
+    function place(items,x,side){
+      items.forEach((n,i)=>{P[n.id]={x:x,y:items.length>5?140+i*100:152+i*116,side:side,label:n.label,kind:n.kind}});
+    }
+    place(data.left,250,'left');place(data.right,870,'right');
+    const paths=[],descs=[],labels={support:'親交・協力',work:'仕事・制度',family:'家族・親密',conflict:'対立・緊張',indirect:'間接的影響'};
+    for(const e of data.edges){
+      const a=P[e.a],b=P[e.b];if(!a||!b)continue;
+      let d,x,y;
+      if(a.side!==b.side){
+        const l=a.side==='left'?a:b,r=a.side==='right'?a:b;
+        d='M '+(l.x+138)+' '+l.y+' C '+(l.x+218)+' '+l.y+' '+(r.x-218)+' '+r.y+' '+(r.x-138)+' '+r.y;
+        x=560;y=(l.y+r.y)/2-9;
+      }else{
+        const side=a.side==='left'?1:-1,p=a.x+side*138,q=p+side*66;
+        d='M '+p+' '+a.y+' Q '+q+' '+((a.y+b.y)/2)+' '+p+' '+b.y;
+        x=q+side*17;y=(a.y+b.y)/2-9;
+      }
+      paths.push('<path class="rel-edge '+clean(e.type)+'" d="'+clean(d)+'"></path><text class="rel-edge-label" x="'+x+'" y="'+y+'" text-anchor="middle">'+clean(e.label)+'</text>');
+      descs.push('<li><strong>'+clean(a.label.replace(/\|/g,''))+' ⇄ '+clean(b.label.replace(/\|/g,''))+'</strong><small>'+clean(e.label)+' · '+labels[e.type]+'</small></li>');
+    }
+    const boxes=nodes.map(n=>{
+      const p=P[n.id],parts=n.label.split('|');
+      const text=parts.map((t,i)=>'<tspan x="'+p.x+'" dy="'+(i?25:0)+'">'+clean(t)+'</tspan>').join('');
+      return '<g class="rel-node '+clean(n.kind)+'"><rect x="'+(p.x-138)+'" y="'+(p.y-38)+'" width="276" height="76" rx="13"></rect><text text-anchor="middle" x="'+p.x+'" y="'+(p.y-(parts.length-1)*12+7)+'">'+text+'</text></g>';
+    }).join('');
+    const svg='<svg class="rel-graph" viewBox="0 0 1120 700" role="img" aria-label="第'+id+'章の人物相関図">'
+      +'<rect class="rel-zone left" x="32" y="57" width="440" height="622" rx="16"></rect><rect class="rel-zone right" x="648" y="57" width="440" height="622" rx="16"></rect>'
+      +'<text class="rel-zone-text" x="250" y="95" text-anchor="middle">暮らし・現場</text><text class="rel-zone-text" x="870" y="95" text-anchor="middle">政治・制度</text>'
+      +paths.join('')+boxes+'</svg>';
+    const options=readable.filter(c=>c.id<=max).map(c=>'<option value="'+c.id+'"'+(c.id===id?' selected':'')+'>第'+c.id+'章　'+clean(c.title)+'</option>').join('');
+    app.innerHTML='<section class="relationships-page"><nav class="breadcrumb"><a href="#/">目次</a><span>›</span>人物相関図</nav>'
+      +'<header class="rel-header"><p class="eyebrow">RELATIONSHIP MAP · THE THIRD ANGEL</p><h1>人物相関図</h1><p>第'+id+'章「'+clean(chapter.title)+'」　'+clean(chapter.date)+'</p><p>'+clean(data.summary)+'</p></header>'
+      +'<div class="rel-controls"><label for="rel-chapter">表示する章</label><select id="rel-chapter">'+options+'</select><a class="secondary" href="#/chapter/'+id+'">本文へ戻る</a></div>'
+      +'<div class="rel-board"><div class="rel-board-title">第三の天使　·　第'+id+'章</div><p class="rel-board-summary">すべての章で同じレイアウト・配色・関係線</p><div class="rel-pan">'+svg+'</div>'
+      +'<div class="rel-legend"><span><i class="support"></i>親交</span><span><i class="work"></i>仕事</span><span><i class="family"></i>家族</span><span><i class="conflict"></i>対立</span><span><i class="indirect"></i>間接的影響</span></div></div>'
+      +'<p class="rel-footnote">※スマートフォンでは図を横にスワイプして閲覧できます。</p><h2>この章の主な関係</h2><ul class="rel-links">'+descs.join('')+'</ul>'
+      +'<p class="rel-footnote">関係線は章中の出来事を示します。「間接的影響」は登場人物同士が直接会ったことを意味しません。未読章の内容は表示しません。</p>'
+      +'<nav class="rel-nav" aria-label="相関図の章切り替え">'+(id>1?'<a href="#/relationships/'+(id-1)+'">← 第'+(id-1)+'章</a>':'<span>最初の章</span>')+(id<max?'<a href="#/relationships/'+(id+1)+'">第'+(id+1)+'章 →</a>':'<span>最新の読了章</span>')+'</nav></section>';
+    document.title='第'+id+'章 人物相関図｜第三の天使';
+    document.querySelector('#rel-chapter').onchange=e=>{location.hash='#/relationships/'+e.target.value};
+    window.scrollTo(0,0);
+  }
+
+  function home(){const last=load('last',null);const lastc=last?S.chapters.find(c=>c.id===last.chapter&&c.status!=='planned'):null;const main=`<div class="homepage"><div class="hero"><div class="eyebrow">KAISERREICH FAN NOVEL</div><h1 class="hero-title">第三の天使</h1><span class="hero-line"></span><p class="hero-lead">${clean(S.subtitle)}</p><a class="primary" href="#/chapter/1">第一章から読む　→</a>${lastc?` <button class="secondary" id="resume">前回の続きから</button>`:''}</div>${introduction}<section class="cast-invite"><div><strong>登場人物紹介</strong><p>パン屋の青年からロシアの指導者まで。読み終えた章までの登場人物を、変化する紹介文と白黒肖像で紹介します。</p></div><a class="secondary" href="#/characters">人物を見る　→</a></section><section class="cast-invite"><div><strong>人物相関図</strong><p>読了した章までの人間関係を、統一デザインの相関図で確認できます。</p></div><a class="secondary" href="#/relationships">相関図を見る →</a></section><div class="section-heading"><h2>目次</h2><small>全35章・7部構成</small></div><div class="parts">${contentsHTML()}</div><p class="no-available">※第1章は保存されていた冒頭部分を基に再構成した版です。第1～11章を公開中。第11章以降も執筆後に順次追加します。</p></div>`;app.innerHTML=main;if(lastc)$('#resume').onclick=()=>{location.hash=`#/chapter/${lastc.id}`;setTimeout(()=>window.scrollTo(0,last.y||0),60)};document.title='第三の天使｜目次';window.scrollTo(0,0)}
   function paragraphs(t){return t.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean).map(x=>{let n=x.replace(/^　+/,'').trim();if(/^### [一二三四五六七八九十]+$/.test(n))return `<h2 class="reader-section">${clean(n.substring(4))}</h2>`;if(/^\d{4}年\d+月(?:\d+日)?/.test(n)&&!n.includes('。'))return `<p class="dateline">${clean(n)}</p>`;if(n==='＊'||n==='* * *')return '<p class="scene">＊　＊　＊</p>';return `<p>${clean(n).replace(/\n/g,'<span aria-hidden="true">　</span>')}</p>`}).join('')}
-  function view(id){const c=S.chapters.find(x=>x.id===id);if(!c||c.status==='planned'){location.hash='#/';return}const p=S.parts[c.part];let previous=readable.filter(x=>x.id<id).at(-1),next=readable.find(x=>x.id>id);app.innerHTML=`<article class="reader"><div class="breadcrumb"><a href="#/">目次</a><span>›</span><span>${clean(p.name)}　${clean(p.title)}</span></div><header class="reader-head"><div class="reader-part">${clean(p.name)}　${clean(p.title)}</div><h1 class="reader-title">${clean(chapterLabel(c))}</h1><div class="reader-date">${clean(c.date)}</div><div class="rule"></div></header>${c.status==='excerpt'?'<div class="excerpt-alert">試読版：この章は既存原稿の冒頭のみを掲載しています。</div>':''}<div class="prose" id="prose">${paragraphs(c.body)}<p class="ending">―― ${clean(chapterLabel(c))}　${c.status==='excerpt'?'抜粋ここまで':'了'} ――</p></div><div class="complete-chapter"><strong>この章を読み終えましたか？</strong><p>読了すると登場人物紹介が更新され、この章までの出来事が反映されます。</p><button class="secondary read-done" id="mark-read" type="button" ${id<=readThrough?'disabled':''}>${id<=readThrough?'✓ 読了済み':'✓ 第'+id+'章を読了にする'}</button><div><a href="#/characters">登場人物紹介を確認する →</a></div></div><nav class="reader-actions" aria-label="章を移動"><${previous?'a':'button disabled'} class="nav-btn" ${previous?`href="#/chapter/${previous.id}"`:''}><span class="mini-label">← 前の章</span>${previous?clean(previous.title):'最初の章'}</${previous?'a':'button'}><${next?'a':'button disabled'} class="nav-btn" ${next?`href="#/chapter/${next.id}"`:''}><span class="mini-label">次の章 →</span>${next?clean(next.title):'続きは執筆予定'}</${next?'a':'button'}></nav><div class="tools-row"><button class="text-btn" id="bookmark">🔖 ここをしおりに保存</button><a class="text-btn" href="#/">目次に戻る</a></div><div class="back-top"><button class="text-btn" id="top">ページ先頭へ ↑</button></div></article>`;document.title=chapterLabel(c)+'｜第三の天使';$('#bookmark').onclick=()=>{store('bookmark',{chapter:c.id,y:window.scrollY});const el=$('#bookmark');el.textContent='✓ この位置を保存しました';setTimeout(()=>el.textContent='🔖 ここをしおりに保存',1600)};$('#top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('#mark-read').onclick=()=>{setReadThrough(id);const b=$('#mark-read');b.textContent='✓ 読了済み';b.disabled=true};if(next){const nxt=document.querySelector(`.reader-actions a[href="#/chapter/${next.id}"]`);if(nxt)nxt.addEventListener('click',()=>setReadThrough(id))}window.scrollTo(0,0);store('last',{chapter:c.id,y:0});}
-  function route(){closePanel();const m=location.hash.match(/^#\/chapter\/(\d+)$/);if(m)view(Number(m[1]));else if(location.hash==='#/characters')characters();else home();updateProgress()}
+  function view(id){const c=S.chapters.find(x=>x.id===id);if(!c||c.status==='planned'){location.hash='#/';return}const p=S.parts[c.part];let previous=readable.filter(x=>x.id<id).at(-1),next=readable.find(x=>x.id>id);app.innerHTML=`<article class="reader"><div class="breadcrumb"><a href="#/">目次</a><span>›</span><span>${clean(p.name)}　${clean(p.title)}</span></div><header class="reader-head"><div class="reader-part">${clean(p.name)}　${clean(p.title)}</div><h1 class="reader-title">${clean(chapterLabel(c))}</h1><div class="reader-date">${clean(c.date)}</div><div class="rule"></div></header>${c.status==='excerpt'?'<div class="excerpt-alert">試読版：この章は既存原稿の冒頭のみを掲載しています。</div>':''}<div class="prose" id="prose">${paragraphs(c.body)}<p class="ending">―― ${clean(chapterLabel(c))}　${c.status==='excerpt'?'抜粋ここまで':'了'} ――</p></div><div class="complete-chapter"><strong>この章を読み終えましたか？</strong><p>読了すると登場人物紹介が更新され、この章までの出来事が反映されます。</p><button class="secondary read-done" id="mark-read" type="button" ${id<=readThrough?'disabled':''}>${id<=readThrough?'✓ 読了済み':'✓ 第'+id+'章を読了にする'}</button><div><a href="#/characters">登場人物紹介を確認する →</a><div><a href="#/relationships/${id}">第${id}章の相関図を見る →</a></div></div></div><nav class="reader-actions" aria-label="章を移動"><${previous?'a':'button disabled'} class="nav-btn" ${previous?`href="#/chapter/${previous.id}"`:''}><span class="mini-label">← 前の章</span>${previous?clean(previous.title):'最初の章'}</${previous?'a':'button'}><${next?'a':'button disabled'} class="nav-btn" ${next?`href="#/chapter/${next.id}"`:''}><span class="mini-label">次の章 →</span>${next?clean(next.title):'続きは執筆予定'}</${next?'a':'button'}></nav><div class="tools-row"><button class="text-btn" id="bookmark">🔖 ここをしおりに保存</button><a class="text-btn" href="#/">目次に戻る</a></div><div class="back-top"><button class="text-btn" id="top">ページ先頭へ ↑</button></div></article>`;document.title=chapterLabel(c)+'｜第三の天使';$('#bookmark').onclick=()=>{store('bookmark',{chapter:c.id,y:window.scrollY});const el=$('#bookmark');el.textContent='✓ この位置を保存しました';setTimeout(()=>el.textContent='🔖 ここをしおりに保存',1600)};$('#top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('#mark-read').onclick=()=>{setReadThrough(id);const b=$('#mark-read');b.textContent='✓ 読了済み';b.disabled=true};if(next){const nxt=document.querySelector(`.reader-actions a[href="#/chapter/${next.id}"]`);if(nxt)nxt.addEventListener('click',()=>setReadThrough(id))}window.scrollTo(0,0);store('last',{chapter:c.id,y:0});}
+  function route(){closePanel();const m=location.hash.match(/^#\/chapter\/(\d+)$/),rel=location.hash.match(/^#\/relationships(?:\/(\d+))?$/);if(m)view(Number(m[1]));else if(rel)relationshipsPage(rel[1]?Number(rel[1]):null);else if(location.hash==='#/characters')characters();else home();updateProgress()}
   window.addEventListener('hashchange',route);
   let scheduled=false;window.addEventListener('scroll',()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;updateProgress();const m=location.hash.match(/^#\/chapter\/(\d+)$/);if(m)store('last',{chapter:Number(m[1]),y:window.scrollY})})},{passive:true});
   function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;const pct=max>0?window.scrollY/max*100:0;$('#reading-progress').style.width=(location.hash.startsWith('#/chapter/')?pct:0)+'%'}
