@@ -454,6 +454,8 @@ window.STORY = {
   $('#line-minus').onclick=()=>{line-=.1;settings()};$('#line-plus').onclick=()=>{line+=.1;settings()};
   document.querySelectorAll('[data-settheme]').forEach(x=>x.onclick=()=>{theme=x.dataset.settheme;settings()});
   function clean(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  const maxPublishedChapter=Math.max(0,...readable.map(c=>c.id));
+  let readThrough=Math.min(maxPublishedChapter,Math.max(0,Math.trunc(Number(load('readThrough',0))||0)));
   const chapterLabel=c=>`${toJpNum(c.id)}章　${c.title||'（題名未定）'}`;
   function chapterRow(c){const on=c.status!=='planned';return `<li><${on?'a':'span'} class="chapter-link ${on?'active':'unavailable'}" ${on?`href="#/chapter/${c.id}"`:''} ${on?'':'aria-disabled="true"'}><span class="ch-label"><span class="ch-num">${String(c.id).padStart(2,'0')}</span><span>${clean(chapterLabel(c))}</span></span><span class="chip">${c.status==='planned'?'準備中':c.id<=readThrough?'✓ 読了':c.status==='adapted'?'再構成版':c.status==='excerpt'?'抜粋':'全文'}</span></${on?'a':'span'}></li>`}
   function contentsHTML(side=false){return S.parts.map((p,i)=>{const chapters=S.chapters.filter(c=>c.part===i);if(side){return `<div class="toc-part">${clean(p.name)}　${clean(p.title)}</div>`+chapters.map(c=>`<${c.status==='planned'?'span':'a'} class="toc-row ${c.status==='planned'?'disabled':''}" ${c.status==='planned'?'':`href="#/chapter/${c.id}"`}><span>${clean(chapterLabel(c))}</span><span>${c.status==='planned'?'準備中':c.id<=readThrough?'✓ 読了':c.status==='excerpt'?'抜粋':c.status==='adapted'?'再構成版':'全文'}</span></${c.status==='planned'?'span':'a'}>`).join('')};return `<section class="part"><div class="part-heading"><div><span class="part-no">${clean(p.name)}</span><h3>${clean(p.title)}</h3></div><span class="part-count">${p.end-p.start+1}章</span></div><ol class="chapter-list">${chapters.map(chapterRow).join('')}</ol></section>`}).join('')}
@@ -477,8 +479,6 @@ window.STORY = {
 
 
   /* 章の読了状態はこの端末のブラウザにのみ保存する。将来の未公開章は解放しない。 */
-  const maxPublishedChapter=Math.max(0,...readable.map(c=>c.id));
-  let readThrough=Math.min(maxPublishedChapter,Math.max(0,Math.trunc(Number(load('readThrough',0))||0)));
   function setReadThrough(n){
     readThrough=Math.min(maxPublishedChapter,Math.max(0,Math.trunc(Number(n)||0)));
     store('readThrough',readThrough);
