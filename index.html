@@ -501,9 +501,10 @@ window.STORY = {
     return current;
   }
   function characters(){
-      // 本文の登場履歴は残し、今後の主要な役割を終えた人物のみ肖像一覧から除外する。
-  const CAST_PORTRAIT_ARCHIVED=new Set(["ハインリヒ・ケラー","ウラジーミル・ナボコフ","ヴィクトル・チェルノフ","ラーヴル・コルニーロフ","フョードル・カリーニン","エレーナ・カリーニナ","マリヤ・クズネツォワ","ミハイル・ザイツェフ"]);
-  const unlocked=CAST_CATALOG.filter(p=>p.first<=readThrough && !CAST_PORTRAIT_ARCHIVED.has(p.name));
+    // 読了章が増えると、登場人物は初登場時に加わり、役割を終えた章の後に自然に退場する。
+    // 将来の再登場が決まっている人物は、終了章を設定しない。
+    const CAST_LAST_CHAPTER={"ヴィクトル・チェルノフ":3,"ラーヴル・コルニーロフ":5,"ウラジーミル・ナボコフ":5,"ボリス・ヴィシェスラフツェフ":6,"リュドミラ・フェドセーエヴァ":4,"ハインリヒ・ケラー":7,"ロマン・アンドレーエヴィチ・グレボフ":8,"エレーナ・カリーニナ":8,"マリヤ・クズネツォワ":8,"ミハイル・ザイツェフ":8,"フョードル・カリーニン":10};
+    const unlocked=CAST_CATALOG.filter(p=>p.first<=readThrough && (CAST_LAST_CHAPTER[p.name]===undefined || readThrough<=CAST_LAST_CHAPTER[p.name]));
     const groupHtml=CAST_GROUPS.map((group,i)=>{
       const members=unlocked.filter(p=>p.group===group);
       if(!members.length)return '';
@@ -514,7 +515,7 @@ window.STORY = {
       return `<section class="cast-group" aria-labelledby="cast-group-${i}"><div class="section-heading"><h2 id="cast-group-${i}">${clean(group)}</h2><small>${members.length}人</small></div><div class="cast-grid">${cards}</div></section>`;
     }).join('');
     const opts=['<option value="0">まだ読んでいない</option>'].concat(readable.map(c=>`<option value="${c.id}" ${c.id===readThrough?'selected':''}>第${c.id}章まで読了</option>`)).join('');
-    app.innerHTML=`<section class="cast-page"><nav class="breadcrumb"><a href="#/">目次</a><span>›</span><span>登場人物紹介</span></nav><header class="cast-header"><p class="eyebrow">CHARACTERS · THE THIRD ANGEL</p><h1>登場人物紹介</h1><p>物語を読み進めると、登場人物が増え、その紹介文も変化します。</p><div class="cast-progress"><label for="cast-chapter">読了した章</label><select id="cast-chapter" aria-label="人物紹介の進行状況">${opts}</select></div><p class="cast-progress-note">${readThrough?`第${readThrough}章までの内容を表示中。`:'まだ本文を読む前の紹介を表示中。'}章末の「読了にする」、または「次の章へ」で更新されます。既に読んだ方は上の欄で変更できます。</p><p class="cast-note">※紹介文には、指定した章までの出来事が含まれます。肖像はAI制作のイメージであり、実際の歴史写真ではありません。読了状況はこのブラウザに保存されます。</p></header>${groupHtml}<div class="back-top"><a class="secondary" href="#/">目次へ戻る</a></div></section>`;
+    app.innerHTML=`<section class="cast-page"><nav class="breadcrumb"><a href="#/">目次</a><span>›</span><span>登場人物紹介</span></nav><header class="cast-header"><p class="eyebrow">CHARACTERS · THE THIRD ANGEL</p><h1>登場人物紹介</h1><p>物語を読み進めると重要人物が加わり、役割を終えた人物は一覧から退場します。紹介文も読了章に合わせて変化します。</p><div class="cast-progress"><label for="cast-chapter">読了した章</label><select id="cast-chapter" aria-label="人物紹介の進行状況">${opts}</select></div><p class="cast-progress-note">${readThrough?`第${readThrough}章までの内容を表示中。`:'まだ本文を読む前の紹介を表示中。'}章末の「読了にする」、または「次の章へ」で更新されます。既に読んだ方は上の欄で変更できます。</p><p class="cast-note">※紹介文には、指定した章までの出来事が含まれます。肖像はAI制作のイメージであり、実際の歴史写真ではありません。読了状況はこのブラウザに保存されます。</p></header>${groupHtml}<div class="back-top"><a class="secondary" href="#/">目次へ戻る</a></div></section>`;
     document.title='登場人物紹介｜第三の天使';
     $('#cast-chapter').onchange=e=>{setReadThrough(Number(e.target.value));characters()};
     window.scrollTo(0,0);
