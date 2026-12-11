@@ -1347,5 +1347,159 @@ window.THIRD_ANGEL_RELATIONS=[
         "type": "conflict"
       }
     ]
+  },
+  {
+    "chapter": 14,
+    "summary": "救済品の一部が地区倉庫に到達する一方、冬の自治交渉は続く。サヴィンコフの監視が古参同志との信頼を損なう。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "se",
+        "label": "セミョーン・|カリーニン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "v",
+        "label": "ヴェーラ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "bo",
+        "label": "ニコライ・|ボロディン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "nu",
+        "label": "ヌルラン（故人）",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "ag",
+        "label": "パーヴェル・|アゲーエフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "vo",
+        "label": "ヴォズネセンスキー",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "l",
+        "label": "北方の|古参同志",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "ye",
+        "label": "アリムハン・|イェルメコフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "ta",
+        "label": "ヴァリドハン・|タナチェフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "sa",
+        "label": "サドィク・|アマンジョロフ",
+        "side": "right",
+        "kind": "mil"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "納品と救済の両立",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "se",
+        "label": "小型黒パンを共同製造",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "v",
+        "label": "貨物照会に協力",
+        "type": "support"
+      },
+      {
+        "a": "se",
+        "b": "bo",
+        "label": "故郷を介した通信",
+        "type": "support"
+      },
+      {
+        "a": "bo",
+        "b": "nu",
+        "label": "死別した通訳",
+        "type": "support"
+      },
+      {
+        "a": "s",
+        "b": "ag",
+        "label": "食糧と種もみの政策",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "vo",
+        "label": "財政・供給策の緊張",
+        "type": "conflict"
+      },
+      {
+        "a": "s",
+        "b": "l",
+        "label": "監視により信頼を損なう",
+        "type": "conflict"
+      },
+      {
+        "a": "ye",
+        "b": "ta",
+        "label": "越冬交渉で協力",
+        "type": "support"
+      },
+      {
+        "a": "ta",
+        "b": "sa",
+        "label": "市場の限定的な通行",
+        "type": "indirect"
+      },
+      {
+        "a": "s",
+        "b": "sa",
+        "label": "自治と警備で対立",
+        "type": "conflict"
+      }
+    ]
   }
 ];
