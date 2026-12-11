@@ -1187,5 +1187,165 @@ window.THIRD_ANGEL_RELATIONS=[
         "type": "conflict"
       }
     ]
+  },
+  {
+    "chapter": 13,
+    "summary": "救済品六箱がモスクワの駅から送り出される一方、サヴィンコフの猜疑心は古参同志とリュドミラにまで及ぶ。中央アジアでは自治政府が交渉を継続する。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "se",
+        "label": "セミョーン・|カリーニン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "v",
+        "label": "ヴェーラ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "bo",
+        "label": "ニコライ・|ボロディン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "nu",
+        "label": "ヌルラン（故人）",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "ag",
+        "label": "パーヴェル・|アゲーエフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "vo",
+        "label": "ヴォズネセンスキー",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "l",
+        "label": "リュドミラ",
+        "side": "right",
+        "kind": "civil"
+      },
+      {
+        "id": "ye",
+        "label": "アリムハン・|イェルメコフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "ta",
+        "label": "ヴァリドハン・|タナチェフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "sa",
+        "label": "サドィク・|アマンジョロフ",
+        "side": "right",
+        "kind": "mil"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "救済と商売の両立",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "se",
+        "label": "乾パンを共同制作",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "v",
+        "label": "救済品の寄託に協力",
+        "type": "support"
+      },
+      {
+        "a": "se",
+        "b": "bo",
+        "label": "故郷の縁・手紙",
+        "type": "support"
+      },
+      {
+        "a": "bo",
+        "b": "nu",
+        "label": "通訳と死別の記憶",
+        "type": "support"
+      },
+      {
+        "a": "s",
+        "b": "ag",
+        "label": "農業・救済政策で対話",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "vo",
+        "label": "穀物政策で衝突",
+        "type": "conflict"
+      },
+      {
+        "a": "s",
+        "b": "l",
+        "label": "猜疑によるすれ違い",
+        "type": "conflict"
+      },
+      {
+        "a": "s",
+        "b": "nu",
+        "label": "身元照会・調査命令",
+        "type": "indirect"
+      },
+      {
+        "a": "ye",
+        "b": "ta",
+        "label": "自治交渉で協力",
+        "type": "support"
+      },
+      {
+        "a": "ta",
+        "b": "sa",
+        "label": "条件付きの交渉",
+        "type": "indirect"
+      },
+      {
+        "a": "s",
+        "b": "sa",
+        "label": "軍備と自治の緊張",
+        "type": "conflict"
+      }
+    ]
   }
 ];
