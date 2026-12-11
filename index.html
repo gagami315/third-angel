@@ -707,26 +707,216 @@ window.STORY = {
     sprite.src='data:image/webp;base64,'+encoded.trim();
   }
 
-  function characters(){
-    // 読了章が増えると、登場人物は初登場時に加わり、役割を終えた章の後に自然に退場する。
-    // 将来の再登場が決まっている人物は、終了章を設定しない。
-    const CAST_LAST_CHAPTER={"ヴィクトル・チェルノフ":3,"ラーヴル・コルニーロフ":5,"ウラジーミル・ナボコフ":5,"ボリス・ヴィシェスラフツェフ":6,"リュドミラ・フェドセーエヴァ":14,"ハインリヒ・ケラー":7,"ロマン・アンドレーエヴィチ・グレボフ":9,"エレーナ・カリーニナ":9,"マリヤ・クズネツォワ":9,"ミハイル・ザイツェフ":9,"フョードル・カリーニン":12};
-    const unlocked=CAST_CATALOG.filter(p=>p.first<=readThrough && (CAST_LAST_CHAPTER[p.name]===undefined || readThrough<=CAST_LAST_CHAPTER[p.name]));
+  // 本文の場面に実際に登場した人物のみ。報告・手紙・回想で名前が出るだけの人物は含めない。
+  // 新章を公開するときは、本文を読んでこの章別名簿にも人物を追加する。
+  const CAST_CHAPTER_APPEARANCES={
+    "1": [
+      "アレクセイ・ミハイロヴィチ・ソコロフ",
+      "グリゴリー・ペトロヴィチ",
+      "イワン",
+      "ボリス・サヴィンコフ",
+      "アレクサンドル・ディクゴフ",
+      "リュドミラ・フェドセーエヴァ"
+    ],
+    "2": [
+      "アレクセイ・ミハイロヴィチ・ソコロフ",
+      "グリゴリー・ペトロヴィチ",
+      "ヴェーラ",
+      "イワン",
+      "ボリス・サヴィンコフ",
+      "アレクサンドル・ディクゴフ",
+      "ウラジーミル・リヒテル",
+      "ヴィクトル・チェルノフ"
+    ],
+    "3": [
+      "アレクセイ・ミハイロヴィチ・ソコロフ",
+      "グリゴリー・ペトロヴィチ",
+      "ヴェーラ",
+      "イワン",
+      "ボリス・サヴィンコフ",
+      "アレクサンドル・ディクゴフ",
+      "フレゴント・クレピコフ"
+    ],
+    "4": [
+      "アレクセイ・ミハイロヴィチ・ソコロフ",
+      "グリゴリー・ペトロヴィチ",
+      "ヴェーラ",
+      "イワン",
+      "ボリス・サヴィンコフ",
+      "アレクサンドル・ディクゴフ",
+      "フレゴント・クレピコフ",
+      "ラーヴル・コルニーロフ"
+    ],
+    "5": [
+      "アレクセイ・ミハイロヴィチ・ソコロフ",
+      "グリゴリー・ペトロヴィチ",
+      "ヴェーラ",
+      "イワン",
+      "ボリス・サヴィンコフ",
+      "アレクサンドル・ディクゴフ",
+      "フレゴント・クレピコフ",
+      "ウラジーミル・リヒテル",
+      "ラーヴル・コルニーロフ",
+      "アントン・デニーキン"
+    ],
+    "6": [
+      "アレクセイ・ミハイロヴィチ・ソコロフ",
+      "グリゴリー・ペトロヴィチ",
+      "ヴェーラ",
+      "イワン",
+      "ハインリヒ・ケラー",
+      "ボリス・サヴィンコフ",
+      "アレクサンドル・ヴォズネセンスキー"
+    ],
+    "7": [
+      "アレクセイ・ミハイロヴィチ・ソコロフ",
+      "グリゴリー・ペトロヴィチ",
+      "ヴェーラ",
+      "セミョーン・カリーニン",
+      "ロマン・アンドレーエヴィチ・グレボフ",
+      "ボリス・サヴィンコフ",
+      "アレクサンドル・ヴォズネセンスキー"
+    ],
+    "8": [
+      "ボリス・サヴィンコフ",
+      "アレクサンドル・ディクゴフ",
+      "フレゴント・クレピコフ",
+      "リュドミラ・フェドセーエヴァ",
+      "ウラジーミル・リヒテル"
+    ],
+    "9": [
+      "アレクセイ・ミハイロヴィチ・ソコロフ",
+      "グリゴリー・ペトロヴィチ",
+      "ヴェーラ",
+      "イワン",
+      "セミョーン・カリーニン",
+      "ボリス・サヴィンコフ",
+      "ピョートル・ヴラーンゲリ",
+      "パーヴェル・アゲーエフ",
+      "フョードル・カリーニン",
+      "エレーナ・カリーニナ",
+      "マリヤ・クズネツォワ",
+      "ミハイル・ザイツェフ"
+    ],
+    "10": [
+      "アレクセイ・ミハイロヴィチ・ソコロフ",
+      "グリゴリー・ペトロヴィチ",
+      "ヴェーラ",
+      "イワン",
+      "セミョーン・カリーニン",
+      "ボリス・サヴィンコフ",
+      "アレクサンドル・ヴォズネセンスキー",
+      "ピョートル・ヴラーンゲリ",
+      "ステパン・モロゾフ"
+    ],
+    "11": [
+      "アレクセイ・ミハイロヴィチ・ソコロフ",
+      "グリゴリー・ペトロヴィチ",
+      "ヴェーラ",
+      "セミョーン・カリーニン",
+      "ボリス・サヴィンコフ",
+      "フレゴント・クレピコフ",
+      "アレクサンドル・ヴォズネセンスキー",
+      "ピョートル・ヴラーンゲリ",
+      "パーヴェル・アゲーエフ",
+      "ステパン・モロゾフ"
+    ],
+    "12": [
+      "アレクセイ・ミハイロヴィチ・ソコロフ",
+      "グリゴリー・ペトロヴィチ",
+      "ヴェーラ",
+      "セミョーン・カリーニン",
+      "ボリス・サヴィンコフ",
+      "アレクサンドル・ディクゴフ",
+      "フレゴント・クレピコフ",
+      "パーヴェル・アゲーエフ",
+      "ニコライ・ボロディン",
+      "アリムハン・イェルメコフ",
+      "ヴァリドハン・タナチェフ",
+      "サドィク・アマンジョロフ"
+    ],
+    "13": [
+      "アレクセイ・ミハイロヴィチ・ソコロフ",
+      "グリゴリー・ペトロヴィチ",
+      "ヴェーラ",
+      "セミョーン・カリーニン",
+      "ボリス・サヴィンコフ",
+      "アレクサンドル・ディクゴフ",
+      "フレゴント・クレピコフ",
+      "パーヴェル・アゲーエフ",
+      "ニコライ・ボロディン",
+      "アリムハン・イェルメコフ",
+      "ヴァリドハン・タナチェフ",
+      "サドィク・アマンジョロフ",
+      "ヌルラン"
+    ],
+    "14": [
+      "アレクセイ・ミハイロヴィチ・ソコロフ",
+      "グリゴリー・ペトロヴィチ",
+      "ヴェーラ",
+      "セミョーン・カリーニン",
+      "ボリス・サヴィンコフ",
+      "アレクサンドル・ヴォズネセンスキー",
+      "リュドミラ・フェドセーエヴァ",
+      "パーヴェル・アゲーエフ",
+      "ニコライ・ボロディン",
+      "アリムハン・イェルメコフ",
+      "ヴァリドハン・タナチェフ",
+      "サドィク・アマンジョロフ"
+    ],
+    "15": [
+      "アレクセイ・ミハイロヴィチ・ソコロフ",
+      "グリゴリー・ペトロヴィチ",
+      "ヴェーラ",
+      "イワン",
+      "セミョーン・カリーニン",
+      "ボリス・サヴィンコフ",
+      "フレゴント・クレピコフ",
+      "アレクサンドル・ヴォズネセンスキー",
+      "パーヴェル・アゲーエフ",
+      "ニコライ・ボロディン",
+      "アリムハン・イェルメコフ",
+      "ヴァリドハン・タナチェフ"
+    ],
+    "16": [
+      "アレクセイ・ミハイロヴィチ・ソコロフ",
+      "グリゴリー・ペトロヴィチ",
+      "ヴェーラ",
+      "イワン",
+      "セミョーン・カリーニン",
+      "ボリス・サヴィンコフ",
+      "フレゴント・クレピコフ",
+      "アレクサンドル・ヴォズネセンスキー",
+      "パーヴェル・アゲーエフ",
+      "ニコライ・ボロディン",
+      "アリムハン・イェルメコフ",
+      "ヴァリドハン・タナチェフ",
+      "サドィク・アマンジョロフ"
+    ]
+  };
+
+  function characters(requestedChapter=null){
+    // 表示章と読了状況を別に管理する。人物紹介を見るだけでは読了記録を更新しない。
+    const chosen=Number(requestedChapter);
+    const selectedChapter=requestedChapter!==null && Number.isInteger(chosen) &&
+      readable.some(c=>c.id===chosen) ? chosen : readThrough;
+    const shownNames=new Set(CAST_CHAPTER_APPEARANCES[selectedChapter]||[]);
+    const unlocked=CAST_CATALOG.filter(p=>p.first<=selectedChapter && shownNames.has(p.name));
     const groupHtml=CAST_GROUPS.map((group,i)=>{
       const members=unlocked.filter(p=>p.group===group);
       if(!members.length)return '';
       const cards=members.map(p=>{
-        const bio=castAt(p,readThrough);
+        const bio=castAt(p,selectedChapter);
         const oldSheet=!!p.photo&&p.sheet!=='extra'&&p.sheet!=='new';
         const portraitIndex=oldSheet?Math.round(parseFloat(p.photo.split(' ')[0])/25)+5*Math.round(parseFloat(p.photo.split(' ')[1])/(100/3)):-1;
         return `<article class="cast-card"><div class="${p.photo?('cast-photo'+(p.sheet==='extra'?' cast-photo-extra':p.sheet==='new'?' cast-photo-new':'')+(p.portraitOverride==='fyodor'?' cast-photo-fyodor':'')):'cast-photo cast-photo-pending'}" role="img" aria-label="${clean(p.name)}の肖像${p.photo?'イメージ':'準備中'}" ${oldSheet?`data-portrait-index="${portraitIndex}"`:''} ${p.photo?`style="background-position:${p.photo}"`:''}>${p.photo?'':'肖像準備中'}</div><div class="cast-info"><h3>${clean(p.fullName||p.name)}</h3><div class="cast-role">${clean(bio.role)}</div>${p.nickname?`<div class="cast-alias"><strong>愛称：${clean(p.nickname)}</strong><span class="cast-alias-note"> ${clean(p.nicknameNote||'')}</span></div>`:''}<p>${clean(bio.bio)}</p></div></article>`;
       }).join('');
       return `<section class="cast-group" aria-labelledby="cast-group-${i}"><div class="section-heading"><h2 id="cast-group-${i}">${clean(group)}</h2><small>${members.length}人</small></div><div class="cast-grid">${cards}</div></section>`;
     }).join('');
-    const opts=['<option value="0">まだ読んでいない</option>'].concat(readable.map(c=>`<option value="${c.id}" ${c.id===readThrough?'selected':''}>第${c.id}章まで読了</option>`)).join('');
-    app.innerHTML=`<section class="cast-page"><nav class="breadcrumb"><a href="#/">目次</a><span>›</span><span>登場人物紹介</span></nav><header class="cast-header"><p class="eyebrow">CHARACTERS · THE THIRD ANGEL</p><h1>登場人物紹介</h1><p>物語を読み進めると重要人物が加わり、役割を終えた人物は一覧から退場します。紹介文も読了章に合わせて変化します。</p><div class="cast-progress"><label for="cast-chapter">読了した章</label><select id="cast-chapter" aria-label="人物紹介の進行状況">${opts}</select></div><p class="cast-progress-note">${readThrough?`第${readThrough}章までの内容を表示中。`:'まだ本文を読む前の紹介を表示中。'}章末の「読了にする」、または「次の章へ」で更新されます。既に読んだ方は上の欄で変更できます。</p><p class="cast-note">※紹介文には、指定した章までの出来事が含まれます。肖像はAI制作のイメージであり、実際の歴史写真ではありません。読了状況はこのブラウザに保存されます。</p></header>${groupHtml}<div class="back-top"><a class="secondary" href="#/relationships">相関図を見る →</a>　<a class="secondary" href="#/">目次へ戻る</a></div></section>`;
+    const opts=['<option value="0" '+(selectedChapter===0?'selected':'')+'>章を選んでください</option>'].concat(readable.map(c=>`<option value="${c.id}" ${c.id===selectedChapter?'selected':''}>第${c.id}章「${clean(c.title)}」</option>`)).join('');
+    app.innerHTML=`<section class="cast-page"><nav class="breadcrumb"><a href="#/">目次</a><span>›</span><span>登場人物紹介</span></nav><header class="cast-header"><p class="eyebrow">CHARACTERS · THE THIRD ANGEL</p><h1>登場人物紹介</h1><p>選択した章の場面に実際に登場した人物だけを紹介します。以前の章に出た人物も、この章に登場しなければ表示されません。</p><div class="cast-progress"><label for="cast-chapter">表示する章</label><select id="cast-chapter" aria-label="登場人物を表示する章">${opts}</select></div><p class="cast-progress-note">${selectedChapter?`第${selectedChapter}章に登場した${unlocked.length}人を表示中。`:'章を選ぶと、その章の登場人物が表示されます。'}章の切り替えは読了記録を変更しません。</p><p class="cast-note">※紹介文には指定した章までの出来事が含まれます。未読の章を選ぶとネタバレする場合があります。肖像はAI制作のイメージであり、実際の歴史写真ではありません。</p></header>${groupHtml}<div class="back-top"><a class="secondary" href="#/relationships">相関図を見る →</a>　<a class="secondary" href="#/">目次へ戻る</a></div></section>`;
     document.title='登場人物紹介｜第三の天使';
-    $('#cast-chapter').onchange=e=>{setReadThrough(Number(e.target.value));characters()};
+    $('#cast-chapter').onchange=e=>{const selected=Number(e.target.value);location.hash=selected?'#/characters/'+selected:'#/characters';if(!selected && location.hash==='#/characters')characters(0)};
     applyIndividualPortraits();
     window.scrollTo(0,0);
   }
@@ -840,7 +1030,7 @@ window.STORY = {
       if(location.hash==='#/'||!location.hash)home();
     }catch(e){status.textContent='復元できませんでした。バックアップコードを確認してください。'}
   };
-  function home(){const last=load('last',null);const lastc=last?S.chapters.find(c=>c.id===last.chapter&&c.status!=='planned'):null;const saved=load('bookmark',null);const savedc=saved?S.chapters.find(c=>c.id===saved.chapter&&c.status!=='planned'):null;const main=`<div class="homepage"><div class="hero"><div class="eyebrow">KAISERREICH FAN NOVEL</div><h1 class="hero-title">第三の天使</h1><span class="hero-line"></span><p class="hero-lead">${clean(S.subtitle)}</p><a class="primary" href="#/chapter/1">第一章から読む　→</a>${lastc?` <button class="secondary" id="resume">前回の続きから</button>`:''}${savedc?` <button class="secondary" id="resume-bookmark">🔖 栞の位置から再開（第${savedc.id}章）</button>`:''}</div>${introduction}<section class="cast-invite"><div><strong>登場人物紹介</strong><p>パン屋の青年からロシアの指導者まで。読み終えた章までの登場人物を、変化する紹介文と白黒肖像で紹介します。</p></div><a class="secondary" href="#/characters">人物を見る　→</a></section><section class="cast-invite"><div><strong>人物相関図</strong><p>読了した章までの人間関係を、統一デザインの相関図で確認できます。</p></div><a class="secondary" href="#/relationships">相関図を見る →</a></section><div class="section-heading"><h2>目次</h2><small>全41章・7部構成</small></div><div class="parts">${contentsHTML()}</div><p class="no-available">※第1章は保存されていた冒頭部分を基に再構成した版です。第1～16章を公開中。第17章以降も執筆後に順次追加します。</p></div>`;app.innerHTML=main;if(lastc)$('#resume').onclick=()=>{location.hash=`#/chapter/${lastc.id}`;setTimeout(()=>window.scrollTo(0,last.y||0),60)};if(savedc)$('#resume-bookmark').onclick=goToBookmark;document.title='第三の天使｜目次';window.scrollTo(0,0)}
+  function home(){const last=load('last',null);const lastc=last?S.chapters.find(c=>c.id===last.chapter&&c.status!=='planned'):null;const saved=load('bookmark',null);const savedc=saved?S.chapters.find(c=>c.id===saved.chapter&&c.status!=='planned'):null;const main=`<div class="homepage"><div class="hero"><div class="eyebrow">KAISERREICH FAN NOVEL</div><h1 class="hero-title">第三の天使</h1><span class="hero-line"></span><p class="hero-lead">${clean(S.subtitle)}</p><a class="primary" href="#/chapter/1">第一章から読む　→</a>${lastc?` <button class="secondary" id="resume">前回の続きから</button>`:''}${savedc?` <button class="secondary" id="resume-bookmark">🔖 栞の位置から再開（第${savedc.id}章）</button>`:''}</div>${introduction}<section class="cast-invite"><div><strong>登場人物紹介</strong><p>パン屋の青年からロシアの指導者まで。章を選ぶと、その章に実際に登場した人物だけを、白黒肖像と紹介文で確認できます。</p></div><a class="secondary" href="#/characters">人物を見る　→</a></section><section class="cast-invite"><div><strong>人物相関図</strong><p>読了した章までの人間関係を、統一デザインの相関図で確認できます。</p></div><a class="secondary" href="#/relationships">相関図を見る →</a></section><div class="section-heading"><h2>目次</h2><small>全41章・7部構成</small></div><div class="parts">${contentsHTML()}</div><p class="no-available">※第1章は保存されていた冒頭部分を基に再構成した版です。第1～16章を公開中。第17章以降も執筆後に順次追加します。</p></div>`;app.innerHTML=main;if(lastc)$('#resume').onclick=()=>{location.hash=`#/chapter/${lastc.id}`;setTimeout(()=>window.scrollTo(0,last.y||0),60)};if(savedc)$('#resume-bookmark').onclick=goToBookmark;document.title='第三の天使｜目次';window.scrollTo(0,0)}
   // 章内の見出し・段落に安定した番号を付け、栞からピンポイントで戻れるようにする。
   function paragraphs(t,chapter){
     const point=chapter&&ILLUSTRATION_PLACEMENTS[chapter.id];
@@ -934,8 +1124,8 @@ window.STORY = {
     illustrationDialog.showModal();
     document.body.classList.add('illustration-lightbox-open');
   });
-  function view(id){const c=S.chapters.find(x=>x.id===id);if(!c||c.status==='planned'){location.hash='#/';return}const p=S.parts[c.part];let previous=readable.filter(x=>x.id<id).at(-1),next=readable.find(x=>x.id>id);app.innerHTML=`<article class="reader"><button class="reader-bookmark-fab" id="bookmark-float" type="button" aria-label="現在の読書位置に栞を挟む">🔖 栞を挟む</button><div class="breadcrumb"><a href="#/">目次</a><span>›</span><span>${clean(p.name)}　${clean(p.title)}</span></div><header class="reader-head"><div class="reader-part">${clean(p.name)}　${clean(p.title)}</div><h1 class="reader-title">${clean(chapterLabel(c))}</h1><div class="reader-date">${clean(c.date)}</div><div class="rule"></div></header>${c.status==='excerpt'?'<div class="excerpt-alert">試読版：この章は既存原稿の冒頭のみを掲載しています。</div>':''}<div class="prose" id="prose">${paragraphs(c.body,c)}<p class="ending">―― ${clean(chapterLabel(c))}　${c.status==='excerpt'?'抜粋ここまで':'了'} ――</p></div><div class="complete-chapter"><strong>この章を読み終えましたか？</strong><p>読了すると登場人物紹介が更新され、この章までの出来事が反映されます。</p><button class="secondary read-done" id="mark-read" type="button" ${id<=readThrough?'disabled':''}>${id<=readThrough?'✓ 読了済み':'✓ 第'+id+'章を読了にする'}</button><div><a href="#/characters">登場人物紹介を確認する →</a><div><a href="#/relationships/${id}">第${id}章の相関図を見る →</a></div></div></div><nav class="reader-actions" aria-label="章を移動"><${previous?'a':'button disabled'} class="nav-btn" ${previous?`href="#/chapter/${previous.id}"`:''}><span class="mini-label">← 前の章</span>${previous?clean(previous.title):'最初の章'}</${previous?'a':'button'}><${next?'a':'button disabled'} class="nav-btn" ${next?`href="#/chapter/${next.id}"`:''}><span class="mini-label">次の章 →</span>${next?clean(next.title):'続きは執筆予定'}</${next?'a':'button'}></nav><div class="tools-row"><button class="text-btn" id="bookmark">🔖 ここをしおりに保存</button><a class="text-btn" href="#/">目次に戻る</a></div><div class="back-top"><button class="text-btn" id="top">ページ先頭へ ↑</button></div></article>`;document.title=chapterLabel(c)+'｜第三の天使';const saveBookmark=()=>{store('bookmark',currentReaderBookmark(c.id));for(const [selector,label] of [['#bookmark','🔖 ここをしおりに保存'],['#bookmark-float','🔖 栞を挟む']]){const button=$(selector);if(!button)continue;button.textContent='✓ この位置を保存しました';setTimeout(()=>{if(button.isConnected)button.textContent=label},1600)}};$('#bookmark').onclick=saveBookmark;$('#bookmark-float').onclick=saveBookmark;$('#top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('#mark-read').onclick=()=>{setReadThrough(id);const b=$('#mark-read');b.textContent='✓ 読了済み';b.disabled=true};if(next){const nxt=document.querySelector(`.reader-actions a[href="#/chapter/${next.id}"]`);if(nxt)nxt.addEventListener('click',()=>setReadThrough(id))}window.scrollTo(0,0);store('last',{chapter:c.id,y:0});if(pendingBookmarkRestore&&pendingBookmarkRestore.chapter===c.id){const saved=pendingBookmarkRestore;pendingBookmarkRestore=null;requestAnimationFrame(()=>restoreBookmark(saved))}}
-  function route(){if(location.hash==='#/chapter/7.5'){location.replace('#/chapter/8');return;}closeIllustration();closePanel();const m=location.hash.match(/^#\/chapter\/(\d+)$/),rel=location.hash.match(/^#\/relationships(?:\/(\d+))?$/);if(m)view(Number(m[1]));else if(rel)relationshipsPage(rel[1]?Number(rel[1]):null);else if(location.hash==='#/characters')characters();else home();updateProgress()}
+  function view(id){const c=S.chapters.find(x=>x.id===id);if(!c||c.status==='planned'){location.hash='#/';return}const p=S.parts[c.part];let previous=readable.filter(x=>x.id<id).at(-1),next=readable.find(x=>x.id>id);app.innerHTML=`<article class="reader"><button class="reader-bookmark-fab" id="bookmark-float" type="button" aria-label="現在の読書位置に栞を挟む">🔖 栞を挟む</button><div class="breadcrumb"><a href="#/">目次</a><span>›</span><span>${clean(p.name)}　${clean(p.title)}</span></div><header class="reader-head"><div class="reader-part">${clean(p.name)}　${clean(p.title)}</div><h1 class="reader-title">${clean(chapterLabel(c))}</h1><div class="reader-date">${clean(c.date)}</div><div class="rule"></div></header>${c.status==='excerpt'?'<div class="excerpt-alert">試読版：この章は既存原稿の冒頭のみを掲載しています。</div>':''}<div class="prose" id="prose">${paragraphs(c.body,c)}<p class="ending">―― ${clean(chapterLabel(c))}　${c.status==='excerpt'?'抜粋ここまで':'了'} ――</p></div><div class="complete-chapter"><strong>この章を読み終えましたか？</strong><p>読了状況を保存できます。人物紹介は章ごとに表示され、この章に登場した人だけを確認できます。</p><button class="secondary read-done" id="mark-read" type="button" ${id<=readThrough?'disabled':''}>${id<=readThrough?'✓ 読了済み':'✓ 第'+id+'章を読了にする'}</button><div><a href="#/characters/${id}">この章の登場人物を見る →</a><div><a href="#/relationships/${id}">第${id}章の相関図を見る →</a></div></div></div><nav class="reader-actions" aria-label="章を移動"><${previous?'a':'button disabled'} class="nav-btn" ${previous?`href="#/chapter/${previous.id}"`:''}><span class="mini-label">← 前の章</span>${previous?clean(previous.title):'最初の章'}</${previous?'a':'button'}><${next?'a':'button disabled'} class="nav-btn" ${next?`href="#/chapter/${next.id}"`:''}><span class="mini-label">次の章 →</span>${next?clean(next.title):'続きは執筆予定'}</${next?'a':'button'}></nav><div class="tools-row"><button class="text-btn" id="bookmark">🔖 ここをしおりに保存</button><a class="text-btn" href="#/">目次に戻る</a></div><div class="back-top"><button class="text-btn" id="top">ページ先頭へ ↑</button></div></article>`;document.title=chapterLabel(c)+'｜第三の天使';const saveBookmark=()=>{store('bookmark',currentReaderBookmark(c.id));for(const [selector,label] of [['#bookmark','🔖 ここをしおりに保存'],['#bookmark-float','🔖 栞を挟む']]){const button=$(selector);if(!button)continue;button.textContent='✓ この位置を保存しました';setTimeout(()=>{if(button.isConnected)button.textContent=label},1600)}};$('#bookmark').onclick=saveBookmark;$('#bookmark-float').onclick=saveBookmark;$('#top').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});$('#mark-read').onclick=()=>{setReadThrough(id);const b=$('#mark-read');b.textContent='✓ 読了済み';b.disabled=true};if(next){const nxt=document.querySelector(`.reader-actions a[href="#/chapter/${next.id}"]`);if(nxt)nxt.addEventListener('click',()=>setReadThrough(id))}window.scrollTo(0,0);store('last',{chapter:c.id,y:0});if(pendingBookmarkRestore&&pendingBookmarkRestore.chapter===c.id){const saved=pendingBookmarkRestore;pendingBookmarkRestore=null;requestAnimationFrame(()=>restoreBookmark(saved))}}
+  function route(){if(location.hash==='#/chapter/7.5'){location.replace('#/chapter/8');return;}closeIllustration();closePanel();const m=location.hash.match(/^#\/chapter\/(\d+)$/),rel=location.hash.match(/^#\/relationships(?:\/(\d+))?$/),cast=location.hash.match(/^#\/characters(?:\/(\d+))?$/);if(m)view(Number(m[1]));else if(rel)relationshipsPage(rel[1]?Number(rel[1]):null);else if(cast)characters(cast[1]?Number(cast[1]):null);else home();updateProgress()}
   window.addEventListener('hashchange',route);
   let scheduled=false;window.addEventListener('scroll',()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;updateProgress();const m=location.hash.match(/^#\/chapter\/(\d+)$/);if(m)store('last',{chapter:Number(m[1]),y:window.scrollY})})},{passive:true});
   function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;const pct=max>0?window.scrollY/max*100:0;$('#reading-progress').style.width=(location.hash.startsWith('#/chapter/')?pct:0)+'%'}
