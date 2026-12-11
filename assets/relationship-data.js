@@ -636,6 +636,112 @@ window.THIRD_ANGEL_RELATIONS=[
   },
   {
     "chapter": 8,
+    "summary": "ロシア国宣言と社会革命党の処遇。サヴィンコフを中心に政府、治安機関と旧野党が対立する。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "se",
+        "label": "セミョーン・|カリーニン",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "d",
+        "label": "アレクサンドル・|ディクゴフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "r",
+        "label": "ウラジーミル・|リヒテル",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "sp",
+        "label": "マリア・|スピリドーノワ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "cr",
+        "label": "フレゴント・|クレピコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "l",
+        "label": "リュドミラ・|フェドセーエヴァ",
+        "side": "right",
+        "kind": "civil"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "店の仕事を支える",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "se",
+        "label": "先輩と後輩",
+        "type": "support"
+      },
+      {
+        "a": "s",
+        "b": "d",
+        "label": "宣言の準備",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "r",
+        "label": "自由と国家をめぐる対立",
+        "type": "conflict"
+      },
+      {
+        "a": "s",
+        "b": "sp",
+        "label": "国外追放を決定",
+        "type": "conflict"
+      },
+      {
+        "a": "s",
+        "b": "cr",
+        "label": "反対派の監視を命令",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "l",
+        "label": "親密さと疑念",
+        "type": "family"
+      }
+    ]
+  },
+  {
+    "chapter": 9,
     "summary": "リャザンの農地改革を巡り、家族・農民・政府の利害の違いが明らかになる。",
     "left": [
       {
@@ -741,7 +847,7 @@ window.THIRD_ANGEL_RELATIONS=[
     ]
   },
   {
-    "chapter": 9,
+    "chapter": 10,
     "summary": "労働軍と復興計画の進展を、現場で働く人々の暮らしから描く。",
     "left": [
       {
@@ -841,7 +947,7 @@ window.THIRD_ANGEL_RELATIONS=[
     ]
   },
   {
-    "chapter": 10,
+    "chapter": 11,
     "summary": "労働軍の待遇とアラシュ自治国の土地・移住問題が政権の課題となる。",
     "left": [
       {
@@ -935,7 +1041,7 @@ window.THIRD_ANGEL_RELATIONS=[
     ]
   },
   {
-    "chapter": 11,
+    "chapter": 12,
     "summary": "移住者・カザフ人牧民・自治政府・モスクワの判断が、一つの危機へ近づく。",
     "left": [
       {
@@ -1041,7 +1147,7 @@ window.THIRD_ANGEL_RELATIONS=[
     ]
   },
   {
-    "chapter": 12,
+    "chapter": 13,
     "summary": "中央アジアの銃撃と救済をめぐり、市民の協力と政権・自治側の交渉が交錯する。",
     "left": [
       {
@@ -1189,7 +1295,7 @@ window.THIRD_ANGEL_RELATIONS=[
     ]
   },
   {
-    "chapter": 13,
+    "chapter": 14,
     "summary": "救済品六箱がモスクワの駅から送り出される一方、サヴィンコフの猜疑心は古参同志とリュドミラにまで及ぶ。中央アジアでは自治政府が交渉を継続する。",
     "left": [
       {
@@ -1349,7 +1455,7 @@ window.THIRD_ANGEL_RELATIONS=[
     ]
   },
   {
-    "chapter": 14,
+    "chapter": 15,
     "summary": "救済品の一部が地区倉庫に到達する一方、冬の自治交渉は続く。サヴィンコフの監視が古参同志との信頼を損なう。",
     "left": [
       {
@@ -1503,7 +1609,7 @@ window.THIRD_ANGEL_RELATIONS=[
     ]
   },
   {
-    "chapter": 15,
+    "chapter": 16,
     "summary": "雪解けのセミレチエで三十日の暫定通行が実現。救済品が診療班へ払い出され、サヴィンコフは国内の産業再建と協商外交を並行して検討する。",
     "left": [
       {
