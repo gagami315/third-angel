@@ -1501,5 +1501,165 @@ window.THIRD_ANGEL_RELATIONS=[
         "type": "conflict"
       }
     ]
+  },
+  {
+    "chapter": 15,
+    "summary": "雪解けのセミレチエで三十日の暫定通行が実現。救済品が診療班へ払い出され、サヴィンコフは国内の産業再建と協商外交を並行して検討する。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "se",
+        "label": "セミョーン・|カリーニン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "v",
+        "label": "ヴェーラ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "i",
+        "label": "イワン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "bo",
+        "label": "ニコライ・|ボロディン",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "ag",
+        "label": "パーヴェル・|アゲーエフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "vo",
+        "label": "ヴォズネセンスキー",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "cr",
+        "label": "フレゴント・|クレピコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "ye",
+        "label": "アリムハン・|イェルメコフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "ta",
+        "label": "ヴァリドハン・|タナチェフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "sa",
+        "label": "サドィク・|アマンジョロフ",
+        "side": "right",
+        "kind": "mil"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "新しい窯の資金計画",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "se",
+        "label": "救済品と納品の協力",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "v",
+        "label": "救済品の受領照会",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "i",
+        "label": "工場食堂への納品",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "bo",
+        "label": "救済品の送り主と移住者",
+        "type": "indirect"
+      },
+      {
+        "a": "bo",
+        "b": "ta",
+        "label": "暫定通行の制度",
+        "type": "indirect"
+      },
+      {
+        "a": "s",
+        "b": "ag",
+        "label": "春季救済・通行の調整",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "vo",
+        "label": "工業化と経済自立を協議",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "cr",
+        "label": "旧同志への監視を縮小",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "sa",
+        "label": "軍事的緊張と限定的通行",
+        "type": "conflict"
+      },
+      {
+        "a": "ye",
+        "b": "ta",
+        "label": "自治と通行交渉",
+        "type": "support"
+      },
+      {
+        "a": "ta",
+        "b": "sa",
+        "label": "条件付きの接触",
+        "type": "indirect"
+      }
+    ]
   }
 ];
