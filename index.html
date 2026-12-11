@@ -899,7 +899,7 @@ window.STORY = {
     // 表示章と読了状況を別に管理する。人物紹介を見るだけでは読了記録を更新しない。
     const chosen=Number(requestedChapter);
     const selectedChapter=requestedChapter!==null && Number.isInteger(chosen) &&
-      readable.some(c=>c.id===chosen) ? chosen : readThrough;
+      (chosen===0 || readable.some(c=>c.id===chosen)) ? chosen : readThrough;
     const shownNames=new Set(CAST_CHAPTER_APPEARANCES[selectedChapter]||[]);
     const unlocked=CAST_CATALOG.filter(p=>p.first<=selectedChapter && shownNames.has(p.name));
     const groupHtml=CAST_GROUPS.map((group,i)=>{
@@ -916,7 +916,7 @@ window.STORY = {
     const opts=['<option value="0" '+(selectedChapter===0?'selected':'')+'>章を選んでください</option>'].concat(readable.map(c=>`<option value="${c.id}" ${c.id===selectedChapter?'selected':''}>第${c.id}章「${clean(c.title)}」</option>`)).join('');
     app.innerHTML=`<section class="cast-page"><nav class="breadcrumb"><a href="#/">目次</a><span>›</span><span>登場人物紹介</span></nav><header class="cast-header"><p class="eyebrow">CHARACTERS · THE THIRD ANGEL</p><h1>登場人物紹介</h1><p>選択した章の場面に実際に登場した人物だけを紹介します。以前の章に出た人物も、この章に登場しなければ表示されません。</p><div class="cast-progress"><label for="cast-chapter">表示する章</label><select id="cast-chapter" aria-label="登場人物を表示する章">${opts}</select></div><p class="cast-progress-note">${selectedChapter?`第${selectedChapter}章に登場した${unlocked.length}人を表示中。`:'章を選ぶと、その章の登場人物が表示されます。'}章の切り替えは読了記録を変更しません。</p><p class="cast-note">※紹介文には指定した章までの出来事が含まれます。未読の章を選ぶとネタバレする場合があります。肖像はAI制作のイメージであり、実際の歴史写真ではありません。</p></header>${groupHtml}<div class="back-top"><a class="secondary" href="#/relationships">相関図を見る →</a>　<a class="secondary" href="#/">目次へ戻る</a></div></section>`;
     document.title='登場人物紹介｜第三の天使';
-    $('#cast-chapter').onchange=e=>{const selected=Number(e.target.value);location.hash=selected?'#/characters/'+selected:'#/characters';if(!selected && location.hash==='#/characters')characters(0)};
+    $('#cast-chapter').onchange=e=>{const selected=Number(e.target.value);location.hash='#/characters/'+selected};
     applyIndividualPortraits();
     window.scrollTo(0,0);
   }
