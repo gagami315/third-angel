@@ -1279,13 +1279,14 @@ window.STORY = {
   fetch('./assets/portraits-extra.b64').then(r=>{if(!r.ok)throw Error('追加肖像画像を取得できません');return r.text()}).then(encoded=>{if(!encoded.trim().startsWith('UklGR'))throw Error('追加画像データが不正です');document.documentElement.style.setProperty('--portraits-extra','url("data:image/webp;base64,'+encoded.trim()+'")')}).catch(err=>console.warn('追加人物肖像の読込に失敗しました',err));
 
   function relationshipsPage(requested){
-    const max=Math.max(1,readThrough);
-    const id=requested?Math.trunc(Number(requested)):max;
+    // 相関図は読了記録の有無にかかわらず、公開済みの全章から選択できる。
+    // 既存の読了記録は変更せず、未読章にはネタバレの注意を表示する。
+    const max=Math.max(1,...readable.map(c=>c.id));
+    const id=requested!==null?Math.trunc(Number(requested)):Math.min(max,Math.max(1,readThrough));
     const data=(window.THIRD_ANGEL_RELATIONS||[]).find(c=>c.chapter===id);
     const chapter=S.chapters.find(c=>c.id===id);
-    if(id>max||!data||!chapter||chapter.status==='planned'){
-      const locked=id>max;
-      app.innerHTML='<section class="relationships-page"><nav class="breadcrumb"><a href="#/">目次</a><span>›</span>相関図</nav><div class="rel-locked"><h1>'+(locked?'未読の章の相関図です':'相関図は準備中です')+'</h1><p>'+(locked?'第'+id+'章の読了後に解放されます。ネタバレを防ぐための表示です。':'この章の人物関係を整理しています。')+'</p><a class="secondary" href="#/relationships">解放済みの相関図へ戻る</a></div></section>';
+    if(!Number.isInteger(id)||id<1||id>max||!data||!chapter||chapter.status==='planned'){
+      app.innerHTML='<section class="relationships-page"><nav class="breadcrumb"><a href="#/">目次</a><span>›</span>相関図</nav><div class="rel-locked"><h1>相関図を表示できません</h1><p>指定された章の相関図が見つかりません。公開済みの章を選んでください。</p><a class="secondary" href="#/relationships/1">第1章の相関図へ戻る</a></div></section>';
       document.title='人物相関図｜第三の天使';window.scrollTo(0,0);return;
     }
     const nodes=data.left.concat(data.right);
@@ -1349,13 +1350,13 @@ window.STORY = {
       +paths.join('')+circles+'</svg>';
     const options=readable.filter(c=>c.id<=max).map(c=>'<option value="'+c.id+'"'+(c.id===id?' selected':'')+'>第'+c.id+'章　'+clean(c.title)+'</option>').join('');
     app.innerHTML='<section class="relationships-page"><nav class="breadcrumb"><a href="#/">目次</a><span>›</span>人物相関図</nav>'
-      +'<header class="rel-header"><p class="eyebrow">RELATIONSHIP MAP · THE THIRD ANGEL</p><h1>人物相関図</h1><p>第'+id+'章「'+clean(chapter.title)+'」　'+clean(chapter.date)+'</p><p>'+clean(data.summary)+'</p></header>'
+      +'<header class="rel-header"><p class="eyebrow">RELATIONSHIP MAP · THE THIRD ANGEL</p><h1>人物相関図</h1><p>第'+id+'章「'+clean(chapter.title)+'」　'+clean(chapter.date)+'</p><p>'+clean(data.summary)+'</p>'+(id>readThrough?'<p class="rel-footnote">※この章は未読扱いです。人物関係に物語の展開が含まれます。</p>':'')+'</header>'
       +'<div class="rel-controls"><label for="rel-chapter">表示する章</label><select id="rel-chapter">'+options+'</select><a class="secondary" href="#/chapter/'+id+'">本文へ戻る</a></div>'
       +'<div class="rel-board"><div class="rel-board-title">第三の天使　·　第'+id+'章</div><p class="rel-board-summary">すべての章で同じ円形配置・関係線</p><div class="rel-pan">'+svg+'</div>'
       +'<div class="rel-legend"><span><i class="support"></i>親交</span><span><i class="work"></i>仕事</span><span><i class="family"></i>家族</span><span><i class="conflict"></i>対立</span><span><i class="indirect"></i>間接的影響</span></div></div>'
       +'<p class="rel-footnote">※スマートフォンでは図を横にスワイプして閲覧できます。</p><h2>この章の主な関係</h2><ul class="rel-links">'+descs.join('')+'</ul>'
-      +'<p class="rel-footnote">関係線は章中の出来事を示します。「間接的影響」は登場人物同士が直接会ったことを意味しません。未読章の内容は表示しません。</p>'
-      +'<nav class="rel-nav" aria-label="相関図の章切り替え">'+(id>1?'<a href="#/relationships/'+(id-1)+'">← 第'+(id-1)+'章</a>':'<span>最初の章</span>')+(id<max?'<a href="#/relationships/'+(id+1)+'">第'+(id+1)+'章 →</a>':'<span>最新の読了章</span>')+'</nav></section>';
+      +'<p class="rel-footnote">関係線は章中の出来事を示します。「間接的影響」は登場人物同士が直接会ったことを意味しません。未読の章を選ぶと、その章の出来事を含むためネタバレになる場合があります。</p>'
+      +'<nav class="rel-nav" aria-label="相関図の章切り替え">'+(id>1?'<a href="#/relationships/'+(id-1)+'">← 第'+(id-1)+'章</a>':'<span>最初の章</span>')+(id<max?'<a href="#/relationships/'+(id+1)+'">第'+(id+1)+'章 →</a>':'<span>最新の公開章</span>')+'</nav></section>';
     document.title='第'+id+'章 人物相関図｜第三の天使';
     document.querySelector('#rel-chapter').onchange=e=>{location.hash='#/relationships/'+e.target.value};
     window.scrollTo(0,0);
@@ -1384,7 +1385,7 @@ window.STORY = {
       if(location.hash==='#/'||!location.hash)home();
     }catch(e){status.textContent='復元できませんでした。バックアップコードを確認してください。'}
   };
-  function home(){const last=load('last',null);const lastc=last?S.chapters.find(c=>c.id===last.chapter&&c.status!=='planned'):null;const saved=load('bookmark',null);const savedc=saved?S.chapters.find(c=>c.id===saved.chapter&&c.status!=='planned'):null;const main=`<div class="homepage"><div class="hero"><div class="eyebrow">KAISERREICH FAN NOVEL</div><h1 class="hero-title">第三の天使</h1><span class="hero-line"></span><p class="hero-lead">${clean(S.subtitle)}</p><a class="primary" href="#/chapter/1">第一章から読む　→</a>${lastc?` <button class="secondary" id="resume">前回の続きから</button>`:''}${savedc?` <button class="secondary" id="resume-bookmark">🔖 栞の位置から再開（第${savedc.id}章）</button>`:''}</div>${introduction}<section class="cast-invite"><div><strong>登場人物紹介</strong><p>パン屋の青年からロシアの指導者まで。章を選ぶと、その章に実際に登場した人物だけを、白黒肖像と紹介文で確認できます。</p></div><a class="secondary" href="#/characters">人物を見る　→</a></section><section class="cast-invite"><div><strong>人物相関図</strong><p>読了した章までの人間関係を、統一デザインの相関図で確認できます。</p></div><a class="secondary" href="#/relationships">相関図を見る →</a></section><div class="section-heading"><h2>目次</h2><small>全41章・7部構成</small></div><div class="parts">${contentsHTML()}</div><p class="no-available">※第1章は保存されていた冒頭部分を基に再構成した版です。第1～16章を公開中。第17章以降も執筆後に順次追加します。</p></div>`;app.innerHTML=main;if(lastc)$('#resume').onclick=()=>{location.hash=`#/chapter/${lastc.id}`;setTimeout(()=>window.scrollTo(0,last.y||0),60)};if(savedc)$('#resume-bookmark').onclick=goToBookmark;document.title='第三の天使｜目次';window.scrollTo(0,0)}
+  function home(){const last=load('last',null);const lastc=last?S.chapters.find(c=>c.id===last.chapter&&c.status!=='planned'):null;const saved=load('bookmark',null);const savedc=saved?S.chapters.find(c=>c.id===saved.chapter&&c.status!=='planned'):null;const main=`<div class="homepage"><div class="hero"><div class="eyebrow">KAISERREICH FAN NOVEL</div><h1 class="hero-title">第三の天使</h1><span class="hero-line"></span><p class="hero-lead">${clean(S.subtitle)}</p><a class="primary" href="#/chapter/1">第一章から読む　→</a>${lastc?` <button class="secondary" id="resume">前回の続きから</button>`:''}${savedc?` <button class="secondary" id="resume-bookmark">🔖 栞の位置から再開（第${savedc.id}章）</button>`:''}</div>${introduction}<section class="cast-invite"><div><strong>登場人物紹介</strong><p>パン屋の青年からロシアの指導者まで。章を選ぶと、その章に実際に登場した人物だけを、白黒肖像と紹介文で確認できます。</p></div><a class="secondary" href="#/characters">人物を見る　→</a></section><section class="cast-invite"><div><strong>人物相関図</strong><p>公開済みの各章の人間関係を、統一デザインの相関図で確認できます。未読の章はネタバレにご注意ください。</p></div><a class="secondary" href="#/relationships">相関図を見る →</a></section><div class="section-heading"><h2>目次</h2><small>全41章・7部構成</small></div><div class="parts">${contentsHTML()}</div><p class="no-available">※第1章は保存されていた冒頭部分を基に再構成した版です。第1～22章を公開中。第23章以降も執筆後に順次追加します。</p></div>`;app.innerHTML=main;if(lastc)$('#resume').onclick=()=>{location.hash=`#/chapter/${lastc.id}`;setTimeout(()=>window.scrollTo(0,last.y||0),60)};if(savedc)$('#resume-bookmark').onclick=goToBookmark;document.title='第三の天使｜目次';window.scrollTo(0,0)}
   // 章内の見出し・段落に安定した番号を付け、栞からピンポイントで戻れるようにする。
   function paragraphs(t,chapter){
     const point=chapter&&ILLUSTRATION_PLACEMENTS[chapter.id];

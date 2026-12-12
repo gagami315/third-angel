@@ -1,4 +1,4 @@
-/* 第三の天使 / 章別人物相関図：物語の読了章に応じて表示。今後の章も同じテンプレートを使用する。 */
+/* 第三の天使 / 章別人物相関図。公開各章の実際の出来事をもとに描画する。 */
 window.THIRD_ANGEL_RELATIONS=[
   {
     "chapter": 1,
@@ -1765,6 +1765,858 @@ window.THIRD_ANGEL_RELATIONS=[
         "b": "sa",
         "label": "条件付きの接触",
         "type": "indirect"
+      }
+    ]
+  },
+  {
+    "chapter": 17,
+    "summary": "工場の夜勤拡大と対独牽制の外交が交錯する。アレクセイは働く人々を支え、サヴィンコフは旧敵との接触を模索する。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "se",
+        "label": "セミョーン・|カリーニン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "v",
+        "label": "ヴェーラ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "i",
+        "label": "イワン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "bo",
+        "label": "ニコライ・|ボロディン",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "vo",
+        "label": "ヴォズネセンスキー",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "ye",
+        "label": "アリムハン・|イェルメコフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "ta",
+        "label": "ヴァリドハン・|タナチェフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "sa",
+        "label": "サドィク・|アマンジョロフ",
+        "side": "right",
+        "kind": "mil"
+      },
+      {
+        "id": "en",
+        "label": "協商の|外交官",
+        "side": "right",
+        "kind": "org"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "新しい窯の積立と夜勤用納品",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "i",
+        "label": "工場の夜勤実態を知る",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "se",
+        "label": "配達と製造を分担",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "v",
+        "label": "工場の写真をめぐる対話",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "bo",
+        "label": "遠くの移住者を案じる",
+        "type": "indirect"
+      },
+      {
+        "a": "s",
+        "b": "vo",
+        "label": "工業化・対外政策の検討",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "en",
+        "label": "対独牽制のため外交的に接触",
+        "type": "indirect"
+      },
+      {
+        "a": "s",
+        "b": "sa",
+        "label": "国境警備をめぐる緊張",
+        "type": "conflict"
+      },
+      {
+        "a": "ye",
+        "b": "ta",
+        "label": "中央との交渉を調整",
+        "type": "support"
+      }
+    ]
+  },
+  {
+    "chapter": 18,
+    "summary": "工場の増産がパン屋の帳簿と政府の工業政策に響く。納入条件をめぐる交渉と軍需工場の再建が同時に進む。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "se",
+        "label": "セミョーン・|カリーニン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "v",
+        "label": "ヴェーラ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "i",
+        "label": "イワン",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "vo",
+        "label": "ヴォズネセンスキー",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "ag",
+        "label": "パーヴェル・|アゲーエフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "cr",
+        "label": "フレゴント・|クレピコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "fm",
+        "label": "軍需工場の|責任者",
+        "side": "right",
+        "kind": "org"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "工場との契約と経営判断",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "se",
+        "label": "工場納入の条件を共に交渉",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "i",
+        "label": "工場の労働と生産を知る",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "v",
+        "label": "宣伝写真の実態を語る",
+        "type": "support"
+      },
+      {
+        "a": "s",
+        "b": "vo",
+        "label": "軍需工業の資金と設備を協議",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "fm",
+        "label": "工場増設と納入を監督",
+        "type": "work"
+      },
+      {
+        "a": "vo",
+        "b": "fm",
+        "label": "新工程の生産と投資を調整",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "cr",
+        "label": "古参同志への不信と監視",
+        "type": "conflict"
+      },
+      {
+        "a": "s",
+        "b": "ag",
+        "label": "国家事業と供給策を協議",
+        "type": "work"
+      }
+    ]
+  },
+  {
+    "chapter": 19,
+    "summary": "中央アジアで武力衝突が拡大する。ブハラとトルキスタンをめぐる戦争の兆候を、モスクワの市民も新聞や輸送の変化から知る。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "se",
+        "label": "セミョーン・|カリーニン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "v",
+        "label": "ヴェーラ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "bo",
+        "label": "ニコライ・|ボロディン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "yu",
+        "label": "ユスフ・|ハミドフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "fa",
+        "label": "ファリダ",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "ye",
+        "label": "アリムハン・|イェルメコフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "ta",
+        "label": "ヴァリドハン・|タナチェフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "sa",
+        "label": "サドィク・|アマンジョロフ",
+        "side": "right",
+        "kind": "mil"
+      },
+      {
+        "id": "al",
+        "label": "アリム・ハーン",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "ib",
+        "label": "イブラヒム・|ベク",
+        "side": "right",
+        "kind": "mil"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "戦時の仕入れと納品",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "se",
+        "label": "南方への手紙と輸送を相談",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "v",
+        "label": "新聞と戦況の情報を共有",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "bo",
+        "label": "移住者一家の安否を案じる",
+        "type": "indirect"
+      },
+      {
+        "a": "yu",
+        "b": "fa",
+        "label": "危機に直面する夫婦",
+        "type": "family"
+      },
+      {
+        "a": "s",
+        "b": "al",
+        "label": "ブハラへの支援と戦争判断",
+        "type": "work"
+      },
+      {
+        "a": "al",
+        "b": "ib",
+        "label": "ブハラ防衛の指揮系統",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "sa",
+        "label": "カザフ武装勢力への警戒",
+        "type": "conflict"
+      },
+      {
+        "a": "ye",
+        "b": "ta",
+        "label": "自治をめぐる協議",
+        "type": "support"
+      },
+      {
+        "a": "s",
+        "b": "ye",
+        "label": "自治と軍事行動をめぐる緊張",
+        "type": "conflict"
+      }
+    ]
+  },
+  {
+    "chapter": 20,
+    "summary": "カザフ地域の政治対立が深まり、戦線は東のセミレチエと西のブハラ・ヒヴァ方面に広がる。政府は別個の補給計画を決める。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "se",
+        "label": "セミョーン・|カリーニン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "v",
+        "label": "ヴェーラ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "bo",
+        "label": "ニコライ・|ボロディン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "yu",
+        "label": "ユスフ・|ハミドフ",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "ye",
+        "label": "アリムハン・|イェルメコフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "ta",
+        "label": "ヴァリドハン・|タナチェフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "sa",
+        "label": "サドィク・|アマンジョロフ",
+        "side": "right",
+        "kind": "mil"
+      },
+      {
+        "id": "du",
+        "label": "ミルジャキプ・|ドゥラトゥリ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "ib",
+        "label": "イブラヒム・|ベク",
+        "side": "right",
+        "kind": "mil"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "戦時納品を維持",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "se",
+        "label": "工場向けの注文を分担",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "v",
+        "label": "新聞による戦況を共有",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "bo",
+        "label": "避難した一家を案じる",
+        "type": "indirect"
+      },
+      {
+        "a": "ye",
+        "b": "du",
+        "label": "自治政府をめぐる対立",
+        "type": "conflict"
+      },
+      {
+        "a": "ye",
+        "b": "ta",
+        "label": "政治的打開を協議",
+        "type": "support"
+      },
+      {
+        "a": "sa",
+        "b": "ye",
+        "label": "武装闘争と政治判断の緊張",
+        "type": "conflict"
+      },
+      {
+        "a": "s",
+        "b": "sa",
+        "label": "カザフ戦線で交戦",
+        "type": "conflict"
+      },
+      {
+        "a": "s",
+        "b": "ib",
+        "label": "西方戦線の軍事協力",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "ta",
+        "label": "交渉と戦線拡大で緊張",
+        "type": "conflict"
+      }
+    ]
+  },
+  {
+    "chapter": 21,
+    "summary": "アムダリヤ川の工兵、サマルカンドのブハラ軍、セミレチエの避難民。戦場の負担は各地で異なり、モスクワにも戦傷と訃報が届く。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "se",
+        "label": "セミョーン・|カリーニン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "v",
+        "label": "ヴェーラ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "bo",
+        "label": "ニコライ・|ボロディン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "sg",
+        "label": "セルゲイ・|シドロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "yu",
+        "label": "ユスフ・|ハミドフ",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "sa",
+        "label": "サドィク・|アマンジョロフ",
+        "side": "right",
+        "kind": "mil"
+      },
+      {
+        "id": "ib",
+        "label": "イブラヒム・|ベク",
+        "side": "right",
+        "kind": "mil"
+      },
+      {
+        "id": "al",
+        "label": "アリム・ハーン",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "vo",
+        "label": "ヴォズネセンスキー",
+        "side": "right",
+        "kind": "gov"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "戦時のパン屋と新窯資金",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "se",
+        "label": "食堂への納品を協力",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "v",
+        "label": "新聞写真と戦争について語る",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "bo",
+        "label": "移住者の避難と帰還への懸念",
+        "type": "indirect"
+      },
+      {
+        "a": "a",
+        "b": "sg",
+        "label": "工場出身の兵士の負担を知る",
+        "type": "indirect"
+      },
+      {
+        "a": "s",
+        "b": "vo",
+        "label": "軍需・補給の判断",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "sa",
+        "label": "カザフ戦線をめぐる軍事対立",
+        "type": "conflict"
+      },
+      {
+        "a": "s",
+        "b": "ib",
+        "label": "ブハラ方面で軍事協力",
+        "type": "work"
+      },
+      {
+        "a": "al",
+        "b": "ib",
+        "label": "ブハラ軍への指揮・期待",
+        "type": "work"
+      },
+      {
+        "a": "sg",
+        "b": "ib",
+        "label": "別戦線の戦争を担う兵士と指揮官",
+        "type": "indirect"
+      }
+    ]
+  },
+  {
+    "chapter": 22,
+    "summary": "南方戦争はロシアの勝利と領土併合で決着するが、ブハラの支援を約束した関係は崩れ、住民と帰還者には戦後の負担が残る。",
+    "left": [
+      {
+        "id": "a",
+        "label": "アレクセイ|ソコロフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "g",
+        "label": "グリゴリー|ペトロヴィチ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "se",
+        "label": "セミョーン・|カリーニン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "v",
+        "label": "ヴェーラ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "bo",
+        "label": "ニコライ・|ボロディン",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "yu",
+        "label": "ユスフ・|ハミドフ",
+        "side": "left",
+        "kind": "civil"
+      },
+      {
+        "id": "fa",
+        "label": "ファリダ",
+        "side": "left",
+        "kind": "civil"
+      }
+    ],
+    "right": [
+      {
+        "id": "s",
+        "label": "ボリス・|サヴィンコフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "vo",
+        "label": "ヴォズネセンスキー",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "ag",
+        "label": "パーヴェル・|アゲーエフ",
+        "side": "right",
+        "kind": "gov"
+      },
+      {
+        "id": "al",
+        "label": "アリム・ハーン",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "ib",
+        "label": "イブラヒム・|ベク",
+        "side": "right",
+        "kind": "mil"
+      },
+      {
+        "id": "ye",
+        "label": "アリムハン・|イェルメコフ",
+        "side": "right",
+        "kind": "opp"
+      },
+      {
+        "id": "sa",
+        "label": "サドィク・|アマンジョロフ",
+        "side": "right",
+        "kind": "mil"
+      }
+    ],
+    "edges": [
+      {
+        "a": "a",
+        "b": "g",
+        "label": "終戦後もパン屋を続ける",
+        "type": "work"
+      },
+      {
+        "a": "a",
+        "b": "se",
+        "label": "日々の仕事を分担",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "v",
+        "label": "戦後写真と消された人々を語る",
+        "type": "support"
+      },
+      {
+        "a": "a",
+        "b": "bo",
+        "label": "帰還者の生活の困難を知る",
+        "type": "indirect"
+      },
+      {
+        "a": "yu",
+        "b": "fa",
+        "label": "破壊された家業の再建",
+        "type": "family"
+      },
+      {
+        "a": "s",
+        "b": "vo",
+        "label": "勝利後の工業・財政を協議",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "ag",
+        "label": "新領土の行政問題を検討",
+        "type": "work"
+      },
+      {
+        "a": "s",
+        "b": "al",
+        "label": "ブハラ併合をめぐる破約と抗議",
+        "type": "conflict"
+      },
+      {
+        "a": "s",
+        "b": "ib",
+        "label": "軍事協力から併合へ関係が変化",
+        "type": "conflict"
+      },
+      {
+        "a": "s",
+        "b": "ye",
+        "label": "カザフ地域の戦後処理",
+        "type": "conflict"
+      },
+      {
+        "a": "s",
+        "b": "sa",
+        "label": "軍事的勝利と抵抗の残存",
+        "type": "conflict"
       }
     ]
   }
