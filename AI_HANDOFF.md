@@ -79,6 +79,7 @@
 | [`story/CONTINUITY.md`](story/CONTINUITY.md) | 作中事実・人物状態・未確定事項・連続性の台帳。以前の日付が残る箇所は最新時系列で読み替える。 |
 | [`story/FORESHADOWING.md`](story/FORESHADOWING.md) | 伏線、回収状況、次章へ渡す未解決事項。 |
 | [`story/VIDEO_REFERENCE_RUS_TRILOGY.md`](story/VIDEO_REFERENCE_RUS_TRILOGY.md) | 提供されたロシア国プレイ動画三部作の確認済み画面・論点メモ。ゲーム本体や原作YMLと同一視しない。 |
+| [`story/SOURCE_MATERIALS.md`](story/SOURCE_MATERIALS.md) | 動画・ローカライズZIP原本の所在、取得済み資料、URLだけで参照できる範囲と限界。 |
 | [`assets/relationship-data.js`](assets/relationship-data.js) | 章別相関図のデータ。 |
 | [`assets/`](assets/) | 肖像、陣営マーク、挿絵、地図の素材。 |
 
