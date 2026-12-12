@@ -69,6 +69,11 @@ html{touch-action:manipulation}
 .kr-factions .kr-faction-note{font-size:11px;line-height:1.85;color:var(--muted);margin:14px 0 0}
 @media(max-width:720px){.kr-faction-grid{grid-template-columns:1fr}.kr-faction-card{padding:15px 14px}.kr-faction-mark{width:95px;height:57px;flex-basis:95px}.kr-faction-mark img{max-height:57px}}
 
+/* 帝国協定の公式200×100px二連ロゴは左側の100×100px版だけを表示する。
+   元画像はそのまま保存し、表示領域だけをクリップする。 */
+.kr-faction-empire .kr-faction-mark{width:86px;height:86px;flex:0 0 86px;overflow:hidden;justify-content:flex-start;align-items:flex-start}
+.kr-faction-empire .kr-faction-mark img{display:block;width:172px;height:86px;max-width:none;max-height:none;object-fit:fill;flex:0 0 auto}
+
 .kr-faction-unmarked{font-size:12px;line-height:1.9;color:var(--muted);background:var(--soft);border:1px solid var(--border);padding:13px 16px;border-radius:8px;margin:-5px 0 18px}
 .kr-faction-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
 /* Kaiserreichの世界地図：サイト内拡大・パン・ズーム */
