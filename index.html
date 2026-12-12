@@ -72,6 +72,10 @@ html{touch-action:manipulation}
 
 .kr-faction-unmarked{font-size:12px;line-height:1.9;color:var(--muted);background:var(--soft);border:1px solid var(--border);padding:13px 16px;border-radius:8px;margin:-5px 0 18px}
 .kr-faction-note a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+/* 大東亜共栄圏の公式アイコンは100×100の単体画像。二連ロゴ用の切り抜きを適用しない */
+.kr-faction-asia .kr-faction-mark img{width:86px;height:86px;max-width:none;max-height:none}
+@media(max-width:720px){.kr-faction-asia .kr-faction-mark img{width:76px;height:76px}}
+
 /* Kaiserreichの世界地図：サイト内拡大・パン・ズーム */
 .kr-map-lightbox{width:min(98vw,1600px);height:min(96dvh,1030px);max-width:none;max-height:none;inset:0;margin:auto;padding:0;border:1px solid var(--border);border-radius:13px;background:var(--panel);color:var(--text);box-shadow:0 15px 70px #0008;overflow:hidden}
 .kr-map-lightbox::backdrop{background:rgba(0,0,0,.82)}
@@ -846,9 +850,18 @@ window.STORY = {
               <p class="kr-faction-focus">1936年のロシア共和国が、すでにこの同盟を率いているという意味ではありません。</p>
             </div>
           </article>
-          <div class="kr-faction-unmarked"><strong>大東亜共栄圏（日本）</strong>も東アジアにおける重要な陣営ですが、公式MODの公開ロゴ集に専用画像を確認できなかったため、ここではマークを掲載していません。成立や参加国はゲーム内の展開により異なります。</div>
+          <article class="kr-faction-card kr-faction-asia">
+            <div class="kr-faction-mark"><img src="./assets/factions/co_prosperity_sphere.png" alt="Kaiserreichの大東亜共栄圏で指定されているゲーム公式の陣営アイコン" width="100" height="100" loading="lazy" decoding="async"></div>
+            <div class="kr-faction-content">
+              <h4>大東亜共栄圏</h4>
+              <p class="kr-faction-roman">Co-Prosperity Sphere</p>
+              <p class="kr-faction-leader">中心：日本</p>
+              <p>日本を中心とするアジアの政治・軍事・経済的な勢力圏。欧米列強のアジアにおける影響力との対抗を掲げ、日本の地域的な主導権の拡大を目指します。</p>
+              <p class="kr-faction-focus">参加する国々や具体的な関係は、ゲーム内の政治・外交の進展によって変わります。</p>
+            </div>
+          </article>
         </div>
-        <p class="kr-faction-note">※陣営ロゴは<a href="https://github.com/Kaiserreich/Kaiserreich-HOI4/tree/master/gfx/interface/factions/faction_logos" target="_blank" rel="noopener noreferrer">Kaiserreich公式MODの公開画像データ</a>に収録されているものを使用しています。陣営の成立、参加国、名称はMODの更新やゲーム中の選択によって変化します。</p>
+        <p class="kr-faction-note">※帝国協定などの陣営ロゴは<a href="https://github.com/Kaiserreich/Kaiserreich-HOI4/tree/master/gfx/interface/factions/faction_logos" target="_blank" rel="noopener noreferrer">Kaiserreich公式MODの画像データ</a>を使用。大東亜共栄圏は<a href="https://github.com/Kaiserreich/Kaiserreich-HOI4/blob/master/common/factions/templates/co_prosperity_sphere.txt" target="_blank" rel="noopener noreferrer">Kaiserreichの陣営設定</a>が指定する、<a href="https://github.com/Yard1/HoI4-GFX-Search/blob/master/gfx/interface/factions/faction_logos/faction_logo_japanese_co_prosperity_sphere.png" target="_blank" rel="noopener noreferrer">HOI4本体側の公式アイコン</a>を使用しています。陣営の成立、参加国などはMODの更新やゲーム内の選択によって変化します。</p>
       </section>
       <div class="kr-map-section" aria-labelledby="kr-map-heading">
         <h3 id="kr-map-heading">地図で見る、1936年の世界</h3>
