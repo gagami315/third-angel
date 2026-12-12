@@ -8,6 +8,17 @@
 - GitHub版：<https://github.com/gagami315/third-angel/blob/main/AI_HANDOFF.md>
 - 原稿・設定のリポジトリ：<https://github.com/gagami315/third-angel>
 
+## 動画・日本語ローカライズの元ファイル（2026-12-12 保存完了）
+
+**動画3本と `localisation(2)(4).zip` はGoogle Driveへ保存済みです。** 動画は容量制限により、再生可能なMP4として合計23ファイルに分割してあります。**実ファイルへの直リンク・全パーツ一覧・利用順は [story/SOURCE_FILES.md](story/SOURCE_FILES.md) に記載。**
+
+- [原典ファイル保存先の索引（必読）](story/SOURCE_FILES.md)
+- [元ファイルを保存したGoogle Driveフォルダー](https://drive.google.com/drive/folders/1Fi-JwX1euFyXZJt7mbQfgzLdM7OXL4C0)
+- [動画23パーツ保存フォルダー](https://drive.google.com/drive/folders/1D_fELBO2yGFXUIm1mLQe4Nt7k3fwjbfp)
+- [これまでの動画解析メモ](story/VIDEO_REFERENCE_RUS_TRILOGY.md)
+
+**引き継ぎ時の重要事項：** Google Driveの実ファイルは非公開です。新しいチャットで同じGoogle Driveの接続・権限を使って参照してください。URLだけで第三者が自動的に動画・ZIPを取得できるようにしているわけではありません。原作日本語YMLの厳密な確認ではZIP本体を優先し、動画は参考映像として扱います。
+
 ## 0. 新しいチャット／AIへの指示
 
 あなたは、Kaiserreich二次創作長編小説『第三の天使』を引き継ぐ編集・執筆・制作協力者です。**前のチャットを覚えていると仮定せず、このリポジトリにある資料を実際に読んでから作業してください。**
