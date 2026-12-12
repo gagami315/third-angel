@@ -50,6 +50,14 @@ html{touch-action:manipulation}
 .kr-intro-note{font-size:11px!important;color:var(--muted)!important;margin-top:18px!important}
 @media(max-width:600px){.kr-region-notes{grid-template-columns:1fr}.kr-world-map{margin-left:-2px;margin-right:-2px}}
 
+
+/* Reddit 2026年10月版の政治地図を埋め込む（旧白地図の代替） */
+.kr-world-map-embed{background:var(--panel);border-radius:10px}
+.kr-world-map-embed iframe{display:block;width:100%;height:520px;border:1px solid var(--border);border-radius:9px;background:var(--soft)}
+.kr-world-map-embed .kr-map-open{margin:12px 0;font-size:13px}
+.kr-world-map-embed .kr-map-open a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.kr-world-map-embed iframe{height:560px}}
+
 /* 登場人物アルバム（AI生成の創作肖像） */
 .top-link{color:var(--muted);font-size:12px;align-self:center;padding:8px 10px;border-radius:6px;white-space:nowrap}
 .top-link:hover{color:var(--accent);background:var(--soft)}
@@ -730,12 +738,13 @@ window.STORY = {
       <div class="kr-map-section" aria-labelledby="kr-map-heading">
         <h3 id="kr-map-heading">地図で見る、1936年の世界</h3>
         <p>国の位置と勢力の広がりを、まず地図で確かめてみてください。色分けは国・地域の違いを示すもので、同じ色が同盟を意味するわけではありません。</p>
-        <figure class="kr-world-map">
-          <a href="https://commons.wikimedia.org/wiki/File:Blank_World_Map_(Kaiserreich_-_Legacy_of_the_Weltkrieg).png" target="_blank" rel="noopener noreferrer" aria-label="1936年のKaiserreich世界地図を拡大して開く">
-            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Blank_World_Map_%28Kaiserreich_-_Legacy_of_the_Weltkrieg%29.png/1280px-Blank_World_Map_%28Kaiserreich_-_Legacy_of_the_Weltkrieg%29.png" alt="Kaiserreichの1936年世界政治地図。ユーラシア大陸北部にロシア、ヨーロッパ中央にドイツ、東アジアに日本が位置し、各国家が色分けされている。" width="1280" height="684" loading="lazy" decoding="async">
-          </a>
-          <figcaption>1936年のKaiserreich世界地図（タップ／クリックで拡大）。地図：NihoniumMapping1868、CC0／<a href="https://commons.wikimedia.org/wiki/File:Blank_World_Map_(Kaiserreich_-_Legacy_of_the_Weltkrieg).png" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>。MODの版によって国境や情勢は異なることがあります。</figcaption>
-        </figure>
+        <figure class="kr-world-map kr-world-map-embed">
+          <iframe src="https://www.redditmedia.com/r/Kaiserreich/comments/1wuvu63/kaiserreich_world_map_that_i_took_the_time_to/?ref_source=embed&amp;ref=share&amp;embed=true" title="Kaiserreich 1936年世界地図（2026年10月のReddit投稿・画像2枚）" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <div class="kr-map-open">
+            <a href="https://www.reddit.com/r/Kaiserreich/comments/1wuvu63/kaiserreich_world_map_that_i_took_the_time_to/#lightbox" target="_blank" rel="noopener noreferrer">世界地図をRedditで開く（画像を拡大・全2枚） ↗</a>
+          </div>
+          <figcaption>画像：Reddit r/Kaiserreich「kaiserreich world map that i took the time to make myself」（2026年10月1日公開）。MODの州データを基に作者が制作した非公式の世界地図。国名なし・国名ありの2枚があります。<a href="https://www.reddit.com/r/Kaiserreich/comments/1wuvu63/kaiserreich_world_map_that_i_took_the_time_to/" target="_blank" rel="noopener noreferrer">画像と作者の説明を確認</a>。埋め込みが表示されない場合は上のリンクから閲覧できます。</figcaption>
+        </figure>/figure>
         <div class="kr-region-notes">
           <p><strong>ヨーロッパ中央：</strong>戦勝国ドイツと、その影響下にある東欧諸国。ロシアが失った旧領土もここに含まれます。</p>
           <p><strong>ヨーロッパ西部：</strong>革命後のフランスとイギリス。ドイツ帝国とは異なる政治思想を掲げています。</p>
