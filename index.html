@@ -51,21 +51,7 @@ html{touch-action:manipulation}
 @media(max-width:600px){.kr-region-notes{grid-template-columns:1fr}.kr-world-map{margin-left:-2px;margin-right:-2px}}
 
 
-/* Reddit 2026年10月版の政治地図を埋め込む（旧白地図の代替） */
-.kr-world-map-embed{background:var(--panel);border-radius:10px}
-.kr-world-map-embed iframe{display:block;width:100%;height:520px;border:1px solid var(--border);border-radius:9px;background:var(--soft)}
-.kr-world-map-embed .kr-map-open{margin:12px 0;font-size:13px}
-.kr-world-map-embed .kr-map-open a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:600px){.kr-world-map-embed iframe{height:560px}}
-
-
 /* Kaiserreichの世界地図：サイト内拡大・パン・ズーム */
-.kr-map-preview{position:relative;min-height:320px;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--soft)}
-.kr-map-preview>iframe{display:block;width:100%;height:460px;border:0;pointer-events:none}
-.kr-map-preview-open{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;width:100%;border:0;background:transparent;color:#fff;cursor:zoom-in;padding:15px}
-.kr-map-preview-open>span{display:inline-block;padding:9px 17px;border-radius:25px;background:rgba(28,31,32,.88);color:#fff;font-size:13px;box-shadow:0 3px 12px #0005}
-.kr-map-preview-open:hover>span,.kr-map-preview-open:focus-visible>span{background:#746247}
-.kr-map-inline-open{background:transparent;border:0;padding:0;color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:3px}
 .kr-map-lightbox{width:min(98vw,1600px);height:min(96dvh,1030px);max-width:none;max-height:none;inset:0;margin:auto;padding:0;border:1px solid var(--border);border-radius:13px;background:var(--panel);color:var(--text);box-shadow:0 15px 70px #0008;overflow:hidden}
 .kr-map-lightbox::backdrop{background:rgba(0,0,0,.82)}
 .kr-map-lightbox[open]{display:flex;flex-direction:column}
@@ -79,9 +65,14 @@ html{touch-action:manipulation}
 .kr-map-viewport{flex:1;min-height:0;overflow:hidden;background:var(--soft);position:relative;touch-action:none;cursor:grab}
 .kr-map-viewport.dragging{cursor:grabbing}
 .kr-map-layer{position:absolute;inset:0;transform-origin:center center;will-change:transform}
-.kr-map-layer iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}
+.kr-map-layer img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .kr-map-lightbox-hint{text-align:center;padding:10px 12px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);flex-shrink:0}
 @media(max-width:600px){.kr-map-preview>iframe{height:470px}.kr-map-lightbox{width:100vw;height:100dvh;border-radius:0;border:0}.kr-map-lightbox-toolbar{padding:11px;gap:8px}.kr-map-lightbox-toolbar strong{font-size:12px}.kr-map-zoom-controls{gap:4px}.kr-map-zoom-controls button{min-width:32px;padding:4px 6px}.kr-map-lightbox-hint{font-size:10px}}
+
+/* 掲載地図は直接画像ファイルだけを表示。クリックでサイト内拡大 */
+.kr-map-image-button{display:block;width:100%;padding:0;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:var(--soft);cursor:zoom-in}
+.kr-map-image-button img{display:block;width:100%;height:auto;aspect-ratio:5632/2048;object-fit:contain}
+.kr-map-image-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* 登場人物アルバム（AI生成の創作肖像） */
 .top-link{color:var(--muted);font-size:12px;align-self:center;padding:8px 10px;border-radius:6px;white-space:nowrap}
@@ -268,7 +259,7 @@ body.illustration-lightbox-open{overflow:hidden}
     </div>
     <div id="kr-map-viewport" class="kr-map-viewport" aria-label="拡大中の地図。ドラッグで移動、ホイールやボタンで拡大縮小します。">
       <div id="kr-map-layer" class="kr-map-layer">
-        <iframe src="https://www.redditmedia.com/r/Kaiserreich/comments/1wuvu63/kaiserreich_world_map_that_i_took_the_time_to/?ref_source=embed&amp;ref=share&amp;embed=true" title="Kaiserreichの世界地図（外部リンクなしの拡大表示）" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true"></iframe>
+        <img src="./assets/maps/kaiserreich_world_1936.jpg" alt="Kaiserreichの1936年世界政治地図" width="5632" height="2048" draggable="false">
       </div>
     </div>
     <div class="kr-map-lightbox-hint">マウスホイール・＋／−で拡大縮小　｜　ドラッグで移動　｜　Escで閉じる</div>
@@ -781,14 +772,11 @@ window.STORY = {
       <div class="kr-map-section" aria-labelledby="kr-map-heading">
         <h3 id="kr-map-heading">地図で見る、1936年の世界</h3>
         <p>国の位置と勢力の広がりを、まず地図で確かめてみてください。色分けは国・地域の違いを示すもので、同じ色が同盟を意味するわけではありません。</p>
-        <figure class="kr-world-map kr-world-map-embed">
-          <div class="kr-map-preview">
-            <iframe src="https://www.redditmedia.com/r/Kaiserreich/comments/1wuvu63/kaiserreich_world_map_that_i_took_the_time_to/?ref_source=embed&amp;ref=share&amp;embed=true" title="Kaiserreich世界地図（2026年10月投稿）" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1" aria-hidden="true"></iframe>
-            <button type="button" class="kr-map-preview-open" aria-label="このページ内でKaiserreichの地図を拡大表示する"><span>⤢ 地図を拡大して見る</span></button>
-          </div>
-          <div class="kr-map-open"><button type="button" class="kr-map-inline-open">⤢ このサイト内で拡大・ズームする</button></div>
-          <figcaption>画像：Reddit r/Kaiserreich「kaiserreich world map that i took the time to make myself」（2026年10月1日公開）。原作者がMODの州データを基に制作した非公式の世界地図（国名なし・国名あり）。表示内容は原作者のReddit埋め込みを利用しています。</figcaption>
-        </figure>/figure>
+        <figure class="kr-world-map">
+          <button type="button" class="kr-map-image-button" aria-label="1936年のKaiserreich世界地図をこのページ内で拡大">
+            <img src="./assets/maps/kaiserreich_world_1936.jpg" alt="Kaiserreichの1936年世界政治地図。各国が色分けされた世界地図。" width="5632" height="2048" loading="lazy" decoding="async">
+          </button>
+        </figure>
         <div class="kr-region-notes">
           <p><strong>ヨーロッパ中央：</strong>戦勝国ドイツと、その影響下にある東欧諸国。ロシアが失った旧領土もここに含まれます。</p>
           <p><strong>ヨーロッパ西部：</strong>革命後のフランスとイギリス。ドイツ帝国とは異なる政治思想を掲げています。</p>
@@ -1419,7 +1407,7 @@ window.STORY = {
   }
   function closeKrMap(){if(krMapDialog.open)krMapDialog.close()}
   app.addEventListener('click',e=>{
-    const trigger=e.target.closest('.kr-map-preview-open,.kr-map-inline-open');
+    const trigger=e.target.closest('.kr-map-image-button');
     if(!trigger)return;
     e.preventDefault();
     krMapTrigger=trigger;
